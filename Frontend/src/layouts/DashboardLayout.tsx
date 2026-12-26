@@ -17,6 +17,8 @@ import {
   FileCheck,
   ChevronRight,
   FolderKanban,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import { Badge } from '../components/ui/Badge';
@@ -27,6 +29,7 @@ import { ThemeToggle } from '../components/ui/ThemeToggle';
 export const DashboardLayout: React.FC = () => {
   const { user, activeRole, setActiveRole, logout } = useAuthStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -89,17 +92,18 @@ export const DashboardLayout: React.FC = () => {
 
       {/* Sidebar */}
       <aside
-        className={`theme-dark fixed inset-y-0 left-0 z-50 w-72 bg-slate-950 text-slate-300 flex flex-col border-r border-slate-900 transition-transform duration-200 lg:translate-x-0 ${
+        id="dashboard-sidebar"
+        className={`theme-dark fixed inset-y-0 left-0 z-50 w-72 bg-slate-950 text-slate-300 flex flex-col overflow-hidden border-r border-slate-900 transition-[width,transform] duration-200 motion-reduce:transition-none lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:static lg:w-72 lg:shrink-0`}
+        } lg:static lg:shrink-0 ${sidebarCollapsed ? 'lg:w-20' : 'lg:w-72'}`}
       >
         {/* Brand Header */}
-        <div className="h-20 px-6 flex items-center justify-between border-b border-slate-800">
-          <Link to="/" className="flex items-center gap-2.5">
+        <div className={`h-20 px-6 flex items-center justify-between border-b border-slate-800 ${sidebarCollapsed ? 'lg:px-0 lg:justify-center' : ''}`}>
+          <Link to="/" aria-label="RideLink home" className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-electric-500 flex items-center justify-center text-charcoal-950 font-bold shadow-limeGlow">
               <Car className="w-5 h-5 text-charcoal-950 stroke-current stroke-[2.2]" />
             </div>
-            <div className="flex items-baseline">
+            <div className={`flex items-baseline ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
               <span className="text-xl font-extrabold text-white">Ride</span>
               <span className="text-xl font-extrabold text-electric-500">
                 Link
@@ -109,6 +113,8 @@ export const DashboardLayout: React.FC = () => {
           <button
             onClick={() => setSidebarOpen(false)}
             className="lg:hidden text-muted-foreground hover:text-white"
+            aria-label="Close sidebar"
+            aria-controls="dashboard-sidebar"
           >
             <X className="w-5 h-5" />
           </button>
@@ -116,40 +122,45 @@ export const DashboardLayout: React.FC = () => {
 
         {/* Role Switcher if multi-role */}
         {user?.roles && user.roles.length > 1 && (
-          <div className="px-6 py-4 border-b border-slate-800/80 bg-slate-900/60">
-            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+          <div className={`px-6 py-4 border-b border-slate-800/80 bg-slate-900/60 ${sidebarCollapsed ? 'lg:px-3' : ''}`}>
+            <p className={`text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2 ${sidebarCollapsed ? 'lg:sr-only' : ''}`}>
               Active Context
             </p>
-            <div className="grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-              {user.roles.map((role) => (
-                <button
-                  key={role}
-                  onClick={() => {
-                    setActiveRole(role);
-                    if (role === 'ADMIN') navigate('/admin');
-                    else if (role === 'DRIVER') navigate('/driver');
-                    else navigate('/passenger');
-                    setSidebarOpen(false);
-                  }}
-                  className={`text-[11px] font-bold py-1.5 rounded-lg transition-shadow ${
-                    activeRole === role
-                      ? 'bg-electric-500 text-charcoal-950 shadow-xs'
-                      : 'text-muted-foreground hover:text-white'
-                  }`}
-                >
-                  {role === 'ADMIN'
-                    ? 'Admin'
-                    : role === 'DRIVER'
-                      ? 'Driver'
-                      : 'Rider'}
-                </button>
-              ))}
+            <div className={`grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 ${sidebarCollapsed ? 'lg:grid-cols-1' : ''}`}>
+              {user.roles.map((role) => {
+                const RoleIcon = role === 'ADMIN' ? Shield : role === 'DRIVER' ? Car : UserIcon;
+                const roleLabel = role === 'ADMIN' ? 'Admin' : role === 'DRIVER' ? 'Driver' : 'Rider';
+                return (
+                  <button
+                    key={role}
+                    type="button"
+                    aria-label={`Switch to ${roleLabel} dashboard`}
+                    aria-pressed={activeRole === role}
+                    title={`Switch to ${roleLabel} dashboard`}
+                    onClick={() => {
+                      setActiveRole(role);
+                      if (role === 'ADMIN') navigate('/admin');
+                      else if (role === 'DRIVER') navigate('/driver');
+                      else navigate('/passenger');
+                      setSidebarOpen(false);
+                    }}
+                    className={`flex items-center justify-center text-[11px] font-bold py-1.5 rounded-lg transition-shadow ${
+                      activeRole === role
+                        ? 'bg-electric-500 text-charcoal-950 shadow-xs'
+                        : 'text-muted-foreground hover:text-white'
+                    }`}
+                  >
+                    {sidebarCollapsed && <RoleIcon className="hidden lg:block w-4 h-4" />}
+                    <span className={sidebarCollapsed ? 'lg:sr-only' : ''}>{roleLabel}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
 
         {/* Navigation items */}
-        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto overflow-x-hidden">
           {navLinks.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.to;
@@ -157,8 +168,10 @@ export const DashboardLayout: React.FC = () => {
               <Link
                 key={item.to}
                 to={item.to}
+                title={item.label}
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${sidebarCollapsed ? 'lg:justify-center lg:px-0' : ''} ${
                   isActive
                     ? 'bg-slate-800 text-white font-semibold shadow-xs'
                     : 'text-muted-foreground hover:bg-slate-900 hover:text-slate-100'
@@ -172,10 +185,10 @@ export const DashboardLayout: React.FC = () => {
                         : 'text-slate-200'
                     }`}
                   />
-                  <span>{item.label}</span>
+                  <span className={sidebarCollapsed ? 'lg:sr-only' : ''}>{item.label}</span>
                 </div>
                 {isActive && (
-                  <ChevronRight className="w-4 h-4 text-electric-500" />
+                  <ChevronRight className={`w-4 h-4 text-electric-500 ${sidebarCollapsed ? 'lg:hidden' : ''}`} />
                 )}
               </Link>
             );
@@ -184,12 +197,12 @@ export const DashboardLayout: React.FC = () => {
 
         {/* User Card & Logout */}
         <div className="p-4 border-t border-slate-800/80 bg-slate-900/40">
-          <div className="flex items-center justify-between">
+          <div className={`flex items-center justify-between ${sidebarCollapsed ? 'lg:justify-center' : ''}`}>
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-white font-bold shrink-0">
+              <div title={user?.name} className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-white font-bold shrink-0">
                 {user?.name.charAt(0).toUpperCase()}
               </div>
-              <div className="min-w-0">
+              <div className={`min-w-0 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
                 <p className="text-xs font-bold text-white truncate">
                   {user?.name}
                 </p>
@@ -236,8 +249,21 @@ export const DashboardLayout: React.FC = () => {
               onClick={() => setSidebarOpen(true)}
               className="lg:hidden p-2 rounded-xl text-secondary hover:bg-muted"
               aria-label="Open sidebar"
+              aria-controls="dashboard-sidebar"
+              aria-expanded={sidebarOpen}
             >
               <Menu className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+              className="hidden lg:inline-flex items-center justify-center p-2.5 rounded-xl border border-line text-heading hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!sidebarCollapsed}
+              aria-controls="dashboard-sidebar"
+              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            >
+              {sidebarCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
             </button>
             <div className="flex items-center gap-2">
               <Badge status={activeRole || 'PASSENGER'} size="sm" />
