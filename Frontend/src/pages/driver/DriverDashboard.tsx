@@ -61,15 +61,15 @@ export const DriverDashboard: React.FC = () => {
           <Car className="w-8 h-8 stroke-[2]" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-heading">
             Become a RideLink Driver
           </h1>
-          <p className="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
+          <p className="text-sm text-secondary leading-relaxed max-w-md mx-auto">
             You are not registered as a driver on the platform yet. Submit your official driver license to begin the verification process.
           </p>
         </div>
         <Link to="/driver/onboarding">
-          <Button variant="accent" size="lg" className="font-bold text-slate-950">
+          <Button variant="accent" size="lg" className="font-bold text-charcoal-950">
             Complete Driver Onboarding
           </Button>
         </Link>
@@ -87,7 +87,7 @@ export const DriverDashboard: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Top Banner */}
-      <div className="rounded-3xl bg-slate-950 text-white p-6 sm:p-8 border border-slate-800 shadow-xl space-y-4">
+      <div className="theme-dark rounded-3xl bg-slate-950 text-white p-6 sm:p-8 border border-slate-800 shadow-xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -97,7 +97,7 @@ export const DriverDashboard: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Driver Workspace
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               License Number: <span className="font-mono text-white">{driverProfile.licenseNumber}</span>
             </p>
           </div>
@@ -144,7 +144,7 @@ export const DriverDashboard: React.FC = () => {
 
       {/* Active Ride Banner */}
       {activeRide && (
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-electric-500/15 via-slate-900 to-slate-950 border border-electric-500/40 text-white shadow-limeGlow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="theme-dark p-5 rounded-2xl bg-slate-950 bg-gradient-to-r from-electric-500/15 via-slate-900 to-slate-950 border border-electric-500/40 text-white shadow-limeGlow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-electric-400 uppercase tracking-wider">
@@ -167,43 +167,43 @@ export const DriverDashboard: React.FC = () => {
       {/* Driver Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <Card variant="elevated" className="space-y-2">
-          <div className="flex items-center justify-between text-slate-500">
+          <div className="flex items-center justify-between text-secondary">
             <span className="text-xs font-bold uppercase tracking-wider">Completed Trips</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <CheckCircle2 className="w-4 h-4 text-success-foreground" />
           </div>
-          <p className="text-2xl font-black text-slate-900">{completedRides.length}</p>
-          <p className="text-[11px] text-slate-400">Successfully completed dispatches</p>
+          <p className="text-2xl font-black text-heading">{completedRides.length}</p>
+          <p className="text-[11px] text-muted-foreground">Successfully completed dispatches</p>
         </Card>
 
         <Card variant="elevated" className="space-y-2">
-          <div className="flex items-center justify-between text-slate-500">
+          <div className="flex items-center justify-between text-secondary">
             <span className="text-xs font-bold uppercase tracking-wider">Total Revenue</span>
-            <CreditCard className="w-4 h-4 text-electric-600" />
+            <CreditCard className="w-4 h-4 text-brand" />
           </div>
-          <p className="text-2xl font-black text-slate-900">
-            {totalEarnings.toFixed(2)} <span className="text-xs font-semibold text-slate-500">ETB</span>
+          <p className="text-2xl font-black text-heading">
+            {totalEarnings.toFixed(2)} <span className="text-xs font-semibold text-secondary">ETB</span>
           </p>
-          <p className="text-[11px] text-slate-400">Total verified earnings</p>
+          <p className="text-[11px] text-muted-foreground">Total verified earnings</p>
         </Card>
 
         <Card variant="elevated" className="space-y-2">
-          <div className="flex items-center justify-between text-slate-500">
+          <div className="flex items-center justify-between text-secondary">
             <span className="text-xs font-bold uppercase tracking-wider">Active Fleet</span>
-            <Car className="w-4 h-4 text-slate-600" />
+            <Car className="w-4 h-4 text-secondary" />
           </div>
-          <p className="text-2xl font-black text-slate-900">{vehicles?.length ?? 0}</p>
-          <p className="text-[11px] text-slate-400">Registered vehicles ready for dispatch</p>
+          <p className="text-2xl font-black text-heading">{vehicles?.length ?? 0}</p>
+          <p className="text-[11px] text-muted-foreground">Registered vehicles ready for dispatch</p>
         </Card>
       </div>
 
       {/* Quick Action Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <Card variant="default" className="p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Radio className="w-4 h-4 text-electric-600" />
+          <h3 className="text-sm font-bold text-heading flex items-center gap-2">
+            <Radio className="w-4 h-4 text-brand" />
             Live Ride Requests
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-secondary">
             Search for waiting passengers across Addis Ababa and accept bookings.
           </p>
           <Link to="/driver/requests" className="block pt-2">
@@ -214,11 +214,11 @@ export const DriverDashboard: React.FC = () => {
         </Card>
 
         <Card variant="default" className="p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Car className="w-4 h-4 text-slate-700" />
+          <h3 className="text-sm font-bold text-heading flex items-center gap-2">
+            <Car className="w-4 h-4 text-body" />
             Vehicle Fleet
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-secondary">
             Register and manage your car models, plate numbers, and vehicle types.
           </p>
           <Link to="/driver/vehicles" className="block pt-2">
@@ -229,11 +229,11 @@ export const DriverDashboard: React.FC = () => {
         </Card>
 
         <Card variant="default" className="p-5 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-slate-700" />
+          <h3 className="text-sm font-bold text-heading flex items-center gap-2">
+            <Clock className="w-4 h-4 text-body" />
             Trip Records
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-secondary">
             Review detailed receipts and history for all previous passenger journeys.
           </p>
           <Link to="/driver/history" className="block pt-2">

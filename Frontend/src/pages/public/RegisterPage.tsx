@@ -8,6 +8,7 @@ import { authApi } from '../../api/auth.api';
 import { useAuthStore } from '../../stores/authStore';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
+import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { Card } from '../../components/ui/Card';
 
 const registerSchema = z.object({
@@ -65,7 +66,8 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
+    <div className="relative min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-canvas">
+      <ThemeToggle className="absolute top-4 right-4 sm:top-6 sm:right-6" />
       <div className="w-full max-w-md space-y-6">
         {/* Brand */}
         <div className="text-center space-y-2">
@@ -73,22 +75,22 @@ export const RegisterPage: React.FC = () => {
             <div className="w-10 h-10 rounded-xl bg-slate-950 flex items-center justify-center text-electric-500 shadow-sm">
               <Car className="w-5 h-5 stroke-[2.2]" />
             </div>
-            <span className="text-2xl font-extrabold tracking-tight text-slate-950">
-              Ride<span className="text-electric-600">Link</span>
+            <span className="text-2xl font-extrabold tracking-tight text-heading">
+              Ride<span className="text-brand">Link</span>
             </span>
           </Link>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-extrabold text-heading tracking-tight">
             Create an account
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-secondary">
             Join RideLink to book fast rides or apply as a driver
           </p>
         </div>
 
         <Card variant="elevated" className="p-6 sm:p-8 space-y-6">
           {apiError && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+            <div className="p-3.5 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-danger-foreground" />
               <span>{apiError}</span>
             </div>
           )}
@@ -134,7 +136,7 @@ export const RegisterPage: React.FC = () => {
               type="submit"
               variant="accent"
               size="lg"
-              className="w-full font-bold text-slate-950 mt-2"
+              className="w-full font-bold text-charcoal-950 mt-2"
               isLoading={isLoading}
               rightIcon={<ArrowRight className="w-4 h-4" />}
             >
@@ -143,15 +145,15 @@ export const RegisterPage: React.FC = () => {
           </form>
 
           <div className="pt-2 text-center">
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-muted-foreground">
               By creating an account, you agree to RideLink's Terms of Service and Privacy Policy.
             </p>
           </div>
         </Card>
 
-        <p className="text-center text-xs text-slate-500">
+        <p className="text-center text-xs text-secondary">
           Already have an account?{' '}
-          <Link to="/login" className="font-bold text-slate-900 hover:underline">
+          <Link to="/login" className="font-bold text-heading hover:underline">
             Sign In
           </Link>
         </p>

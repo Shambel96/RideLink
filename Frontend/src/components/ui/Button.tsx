@@ -1,4 +1,5 @@
 import React from 'react';
+import { twMerge } from 'tailwind-merge';
 import { Loader2 } from 'lucide-react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -21,19 +22,19 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]';
+    'inline-flex items-center justify-center font-medium rounded-xl transition-[transform,box-shadow] duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface disabled:bg-muted disabled:text-secondary disabled:border-line disabled:shadow-none disabled:cursor-not-allowed disabled:active:scale-100 select-none active:scale-[0.98]';
 
   const variants = {
     primary:
-      'bg-slate-900 text-white hover:bg-slate-800 focus:ring-slate-900 border border-transparent shadow-sm',
+      'bg-action text-action-foreground hover:bg-action-hover focus:ring-focus border border-transparent shadow-sm',
     accent:
-      'bg-electric-500 text-slate-950 font-semibold hover:bg-electric-400 focus:ring-electric-500 border border-transparent shadow-limeGlow hover:shadow-subtle',
+      'bg-electric-500 text-charcoal-950 font-semibold hover:bg-electric-400 focus:ring-electric-500 border border-transparent shadow-limeGlow hover:shadow-subtle',
     secondary:
-      'bg-slate-100 text-slate-800 hover:bg-slate-200 focus:ring-slate-300 border border-slate-200',
+      'bg-muted text-heading hover:bg-subtle focus:ring-control border border-line',
     outline:
-      'bg-transparent text-slate-700 hover:bg-slate-50 border border-slate-300 focus:ring-slate-400',
+      'bg-transparent text-body hover:bg-canvas border border-control focus:ring-control-hover',
     ghost:
-      'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-200',
+      'bg-transparent text-secondary hover:bg-muted hover:text-heading focus:ring-line',
     danger:
       'bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500 border border-transparent',
   };
@@ -46,7 +47,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
-      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      className={twMerge(baseStyles, variants[variant], sizes[size], className)}
       disabled={disabled || isLoading}
       {...props}
     >

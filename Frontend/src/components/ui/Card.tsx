@@ -1,4 +1,5 @@
 import React from 'react';
+import { twMerge } from 'tailwind-merge';
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'elevated' | 'bordered' | 'dark';
@@ -11,14 +12,14 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   const variants = {
-    default: 'bg-white border border-slate-200/80 shadow-subtle',
-    elevated: 'bg-white border border-slate-100 shadow-card hover:shadow-cardHover transition-shadow duration-200',
-    bordered: 'bg-white border-2 border-slate-200',
-    dark: 'bg-slate-900 border border-slate-800 text-white shadow-xl',
+    default: 'bg-surface border border-line/80 shadow-subtle',
+    elevated: 'bg-surface border border-divider shadow-card hover:shadow-cardHover transition-shadow duration-200',
+    bordered: 'bg-surface border-2 border-line',
+    dark: 'theme-dark bg-slate-900 border border-slate-800 text-white shadow-xl',
   };
 
   return (
-    <div className={`rounded-2xl p-6 ${variants[variant]} ${className}`} {...props}>
+    <div className={twMerge('rounded-2xl p-6', variants[variant], className)} {...props}>
       {children}
     </div>
   );

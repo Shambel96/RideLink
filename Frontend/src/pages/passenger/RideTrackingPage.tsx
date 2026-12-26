@@ -81,9 +81,9 @@ export const RideTrackingPage: React.FC = () => {
   if (isError || !ride) {
     return (
       <div className="p-8 text-center max-w-md mx-auto space-y-4">
-        <AlertTriangle className="w-12 h-12 text-rose-500 mx-auto" />
-        <h2 className="text-xl font-bold text-slate-900">Ride Not Found</h2>
-        <p className="text-xs text-slate-500">
+        <AlertTriangle className="w-12 h-12 text-danger-foreground mx-auto" />
+        <h2 className="text-xl font-bold text-heading">Ride Not Found</h2>
+        <p className="text-xs text-secondary">
           {(error as Error)?.message || 'We could not locate this ride request.'}
         </p>
         <Link to="/passenger">
@@ -120,21 +120,21 @@ export const RideTrackingPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div className="flex items-center gap-3">
           <Link to="/passenger">
-            <button className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+            <button className="p-2 rounded-xl text-secondary hover:bg-muted hover:text-heading transition-colors">
               <ArrowLeft className="w-5 h-5" />
             </button>
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-heading">
                 Live Ride Tracking
               </h1>
               <Badge status={ride.status} />
             </div>
-            <p className="text-xs text-slate-500 font-mono mt-0.5">ID: {ride.id}</p>
+            <p className="text-xs text-secondary font-mono mt-0.5">ID: {ride.id}</p>
           </div>
         </div>
 
@@ -142,7 +142,7 @@ export const RideTrackingPage: React.FC = () => {
           <Button
             variant="outline"
             size="sm"
-            className="text-rose-600 border-rose-200 hover:bg-rose-50"
+            className="text-danger-foreground border-danger-line hover:bg-danger-surface"
             onClick={() => {
               setCancelError(null);
               setCancelModalOpen(true);
@@ -181,7 +181,7 @@ export const RideTrackingPage: React.FC = () => {
           />
 
           {/* Real-time status banner */}
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-subtle flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-surface border border-line/80 shadow-subtle flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="relative flex h-3 w-3">
                 {ride.status !== 'COMPLETED' && ride.status !== 'CANCELLED' && (
@@ -197,7 +197,7 @@ export const RideTrackingPage: React.FC = () => {
                   }`}
                 />
               </span>
-              <span className="text-xs font-bold text-slate-800">
+              <span className="text-xs font-bold text-heading">
                 {ride.status === 'SEARCHING' && 'Broadcasting request to nearby active drivers...'}
                 {ride.status === 'DRIVER_ASSIGNED' && 'Driver assigned! En route to your pickup point.'}
                 {ride.status === 'DRIVER_ARRIVED' && 'Driver has arrived at your pickup spot!'}
@@ -206,7 +206,7 @@ export const RideTrackingPage: React.FC = () => {
                 {ride.status === 'CANCELLED' && 'This ride has been cancelled.'}
               </span>
             </div>
-            <span className="text-[11px] text-slate-400">Live Polling (3s)</span>
+            <span className="text-[11px] text-muted-foreground">Live Polling (3s)</span>
           </div>
         </div>
 
@@ -214,7 +214,7 @@ export const RideTrackingPage: React.FC = () => {
         <div className="lg:col-span-5 space-y-6">
           {/* Status Timeline */}
           <Card variant="elevated" className="p-6 space-y-5">
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-heading uppercase tracking-wider">
               Ride Progression
             </h3>
 
@@ -232,12 +232,12 @@ export const RideTrackingPage: React.FC = () => {
                 return (
                   <div key={item.step} className="flex items-start gap-3">
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-colors ${
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-shadow ${
                         isCurrent
-                          ? 'bg-electric-500 text-slate-950 ring-4 ring-electric-500/20'
+                          ? 'bg-electric-500 text-charcoal-950 ring-4 ring-electric-500/20'
                           : isPassed
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-slate-100 text-slate-400'
+                          ? 'bg-action text-action-foreground'
+                          : 'bg-muted text-muted-foreground'
                       }`}
                     >
                       {isPassed && !isCurrent ? <CheckCircle className="w-4 h-4" /> : item.step}
@@ -245,12 +245,12 @@ export const RideTrackingPage: React.FC = () => {
                     <div className="text-left">
                       <p
                         className={`text-xs font-bold ${
-                          isCurrent ? 'text-slate-950 font-extrabold' : isPassed ? 'text-slate-800' : 'text-slate-400'
+                          isCurrent ? 'text-heading font-extrabold' : isPassed ? 'text-heading' : 'text-muted-foreground'
                         }`}
                       >
                         {item.title}
                       </p>
-                      <p className="text-[11px] text-slate-500">{item.desc}</p>
+                      <p className="text-[11px] text-secondary">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -261,8 +261,8 @@ export const RideTrackingPage: React.FC = () => {
           {/* Driver & Vehicle Information */}
           {ride.driver ? (
             <Card variant="elevated" className="p-6 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+              <div className="flex items-center justify-between pb-3 border-b border-divider">
+                <span className="text-xs font-bold uppercase tracking-wider text-body">
                   Assigned Driver
                 </span>
                 <Badge status={ride.driver.verificationStatus} size="sm" />
@@ -273,26 +273,26 @@ export const RideTrackingPage: React.FC = () => {
                   {ride.driver.user.name.charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">{ride.driver.user.name}</h4>
-                  <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
-                    <Phone className="w-3.5 h-3.5 text-slate-400" />
+                  <h4 className="text-sm font-bold text-heading">{ride.driver.user.name}</h4>
+                  <p className="text-xs text-secondary flex items-center gap-1.5 mt-0.5">
+                    <Phone className="w-3.5 h-3.5 text-muted-foreground" />
                     <span>{ride.driver.user.phone}</span>
                   </p>
                 </div>
               </div>
 
               {ride.vehicle && (
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-900">
+                <div className="p-3.5 rounded-xl bg-canvas border border-line/80 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-heading">
                     <span className="flex items-center gap-2">
-                      <Car className="w-4 h-4 text-slate-700" />
+                      <Car className="w-4 h-4 text-body" />
                       {ride.vehicle.model}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-slate-200 font-mono text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-subtle font-mono text-[11px]">
                       {ride.vehicle.plateNumber}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-500 capitalize">
+                  <div className="text-[11px] text-secondary capitalize">
                     Vehicle Type: {ride.vehicle.type.toLowerCase()}
                   </div>
                 </div>
@@ -300,26 +300,26 @@ export const RideTrackingPage: React.FC = () => {
             </Card>
           ) : (
             <Card variant="default" className="p-6 text-center space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-electric-500/10 text-electric-600 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-electric-500/10 text-brand flex items-center justify-center mx-auto">
                 <Loader2 className="w-6 h-6 animate-spin" />
               </div>
-              <h4 className="text-sm font-bold text-slate-900">Matching Nearby Driver</h4>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <h4 className="text-sm font-bold text-heading">Matching Nearby Driver</h4>
+              <p className="text-xs text-secondary leading-relaxed">
                 We're notifying available drivers in your area. As soon as a driver accepts, their vehicle and contact details will appear here.
               </p>
             </Card>
           )}
 
           {/* Fare Summary */}
-          <div className="p-5 rounded-2xl bg-slate-950 text-white flex items-center justify-between shadow-subtle">
+          <div className="theme-dark p-5 rounded-2xl bg-slate-950 text-white flex items-center justify-between shadow-subtle">
             <div>
-              <p className="text-xs text-slate-400">Total Agreed Fare</p>
+              <p className="text-xs text-muted-foreground">Total Agreed Fare</p>
               <p className="text-2xl font-black text-white">
                 {Number(ride.fare || 0).toFixed(2)}{' '}
                 <span className="text-xs text-electric-500 font-bold">{ride.currency}</span>
               </p>
             </div>
-            <div className="text-right text-xs text-slate-400 space-y-1">
+            <div className="text-right text-xs text-muted-foreground space-y-1">
               <div>Requested: {new Date(ride.requestedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
               {ride.completedAt && (
                 <div className="text-emerald-400 font-medium">
@@ -354,7 +354,7 @@ export const RideTrackingPage: React.FC = () => {
         }
       >
         {cancelError && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+          <div className="p-3 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs">
             {cancelError}
           </div>
         )}

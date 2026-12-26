@@ -7,11 +7,11 @@ export const AccessDeniedPage: React.FC = () => {
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-6 text-center">
       <div className="max-w-md space-y-4">
-        <div className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto shadow-subtle">
+        <div className="w-16 h-16 rounded-2xl bg-danger-surface border border-danger-line text-danger-foreground flex items-center justify-center mx-auto shadow-subtle">
           <ShieldAlert className="w-8 h-8 stroke-[1.8]" />
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Access Restricted</h1>
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <h1 className="text-2xl font-extrabold text-heading tracking-tight">Access Restricted</h1>
+        <p className="text-sm text-secondary leading-relaxed">
           You don't have the required role permissions (Driver or Admin) to view this area.
         </p>
         <div className="pt-4 flex items-center justify-center gap-3">

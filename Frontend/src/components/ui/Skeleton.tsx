@@ -7,7 +7,7 @@ interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
 export const Skeleton: React.FC<SkeletonProps> = ({ className = '', ...props }) => {
   return (
     <div
-      className={`animate-pulse bg-slate-200/80 rounded-xl ${className}`}
+      className={`animate-pulse bg-subtle/80 rounded-xl ${className}`}
       {...props}
     />
   );

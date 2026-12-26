@@ -30,12 +30,12 @@ export const AdminRidesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
             All Platform Rides
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-secondary mt-1">
             Global dispatch logs and status tracking across the entire RideLink network
           </p>
         </div>
@@ -50,10 +50,10 @@ export const AdminRidesPage: React.FC = () => {
                   setStatusFilter(status);
                   setPage(1);
                 }}
-                className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-all shrink-0 ${
+                className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-shadow shrink-0 ${
                   statusFilter === status
-                    ? 'bg-slate-950 text-white shadow-xs'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    ? 'bg-action text-action-foreground shadow-sm'
+                    : 'bg-surface text-secondary border border-line hover:bg-muted'
                 }`}
               >
                 {status === 'ALL' ? 'All Trips' : status.replace('_', ' ')}
@@ -80,7 +80,7 @@ export const AdminRidesPage: React.FC = () => {
         <Card variant="elevated" className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+              <thead className="bg-canvas text-secondary font-bold uppercase tracking-wider border-b border-line">
                 <tr>
                   <th className="py-3.5 px-6">Ride ID</th>
                   <th className="py-3.5 px-4">Passenger</th>
@@ -91,33 +91,33 @@ export const AdminRidesPage: React.FC = () => {
                   <th className="py-3.5 px-6 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-divider">
                 {rides.map((ride) => (
-                  <tr key={ride.id} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="py-4 px-6 font-mono font-bold text-slate-700">
+                  <tr key={ride.id} className="hover:bg-canvas/60 transition-colors">
+                    <td className="py-4 px-6 font-mono font-bold text-body">
                       {ride.id.slice(0, 8)}...
                     </td>
                     <td className="py-4 px-4">
-                      <div className="font-bold text-slate-900">{ride.passenger?.name}</div>
-                      <div className="text-[11px] text-slate-400">{ride.passenger?.phone}</div>
+                      <div className="font-bold text-heading">{ride.passenger?.name}</div>
+                      <div className="text-[11px] text-muted-foreground">{ride.passenger?.phone}</div>
                     </td>
                     <td className="py-4 px-4">
                       {ride.driver ? (
                         <div>
-                          <div className="font-semibold text-slate-900">
+                          <div className="font-semibold text-heading">
                             {ride.driver.user?.name}
                           </div>
                           {ride.vehicle && (
-                            <div className="text-[10px] text-slate-500">
+                            <div className="text-[10px] text-secondary">
                               {ride.vehicle.model} ({ride.vehicle.plateNumber})
                             </div>
                           )}
                         </div>
                       ) : (
-                        <span className="text-slate-400 italic">No Driver</span>
+                        <span className="text-muted-foreground italic">No Driver</span>
                       )}
                     </td>
-                    <td className="py-4 px-4 text-[11px] text-slate-600 space-y-0.5">
+                    <td className="py-4 px-4 text-[11px] text-secondary space-y-0.5">
                       <div>
                         Pickup: {Number(ride.pickupLatitude).toFixed(3)},{' '}
                         {Number(ride.pickupLongitude).toFixed(3)}
@@ -130,7 +130,7 @@ export const AdminRidesPage: React.FC = () => {
                     <td className="py-4 px-4">
                       <Badge status={ride.status} size="sm" />
                     </td>
-                    <td className="py-4 px-4 text-right font-black text-slate-900">
+                    <td className="py-4 px-4 text-right font-black text-heading">
                       {Number(ride.fare || 0).toFixed(2)} {ride.currency}
                     </td>
                     <td className="py-4 px-6 text-right">
@@ -150,8 +150,8 @@ export const AdminRidesPage: React.FC = () => {
 
       {/* Pagination */}
       {data && data.totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-          <p className="text-xs text-slate-500">
+        <div className="flex items-center justify-between pt-4 border-t border-line">
+          <p className="text-xs text-secondary">
             Page {data.page} of {data.totalPages} (Total {data.total} rides)
           </p>
           <div className="flex items-center gap-2">
