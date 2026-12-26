@@ -131,12 +131,12 @@ export const VehiclesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
             Vehicle Management
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-secondary mt-1">
             Register and configure vehicles you will drive on the RideLink platform
           </p>
         </div>
@@ -146,7 +146,7 @@ export const VehiclesPage: React.FC = () => {
           size="sm"
           onClick={handleOpenCreate}
           leftIcon={<Plus className="w-4 h-4" />}
-          className="font-bold text-slate-950"
+          className="font-bold text-charcoal-950"
         >
           Add Vehicle
         </Button>
@@ -173,31 +173,31 @@ export const VehiclesPage: React.FC = () => {
             <Card
               key={vehicle.id}
               variant="elevated"
-              className="p-6 space-y-4 hover:border-slate-300 transition-all flex flex-col justify-between"
+              className="p-6 space-y-4 hover:border-control transition-all flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800">
+                  <span className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center text-heading">
                     <Car className="w-5 h-5" />
                   </span>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 uppercase tracking-wider">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-muted text-body uppercase tracking-wider">
                     {vehicle.type}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">{vehicle.model}</h3>
-                  <p className="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md inline-block mt-1">
+                  <h3 className="text-base font-bold text-heading">{vehicle.model}</h3>
+                  <p className="text-xs font-mono font-bold text-secondary bg-muted px-2.5 py-1 rounded-md inline-block mt-1">
                     {vehicle.plateNumber}
                   </p>
                 </div>
 
                 {vehicle.year && (
-                  <p className="text-xs text-slate-500">Year of Manufacture: {vehicle.year}</p>
+                  <p className="text-xs text-secondary">Year of Manufacture: {vehicle.year}</p>
                 )}
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+              <div className="pt-4 border-t border-divider flex items-center justify-end gap-2">
                 <Button
                   variant="outline"
                   size="sm"
@@ -209,7 +209,7 @@ export const VehiclesPage: React.FC = () => {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                  className="text-danger-foreground hover:bg-danger-surface hover:text-danger-foreground"
                   onClick={() => setDeleteModalVehicle(vehicle)}
                   aria-label="Remove vehicle"
                 >
@@ -230,7 +230,7 @@ export const VehiclesPage: React.FC = () => {
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {modalError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{modalError}</span>
             </div>
@@ -251,11 +251,11 @@ export const VehiclesPage: React.FC = () => {
           />
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block">
+            <label className="text-xs font-bold uppercase tracking-wider text-body block">
               Vehicle Type
             </label>
             <select
-              className="w-full rounded-xl border border-slate-300 p-2.5 text-sm bg-white text-slate-900 focus:outline-none focus:border-slate-900"
+              className="w-full rounded-xl border border-control p-2.5 text-sm bg-surface text-heading focus:outline-none focus:border-focus"
               {...register('type')}
             >
               <option value="SEDAN">SEDAN</option>
@@ -274,7 +274,7 @@ export const VehiclesPage: React.FC = () => {
             {...register('year')}
           />
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-100">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-divider">
             <Button variant="secondary" size="sm" type="button" onClick={() => setModalOpen(false)}>
               Cancel
             </Button>
@@ -316,7 +316,7 @@ export const VehiclesPage: React.FC = () => {
           </>
         }
       >
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-secondary">
           This vehicle will no longer be available for dispatch on subsequent rides.
         </p>
       </Modal>

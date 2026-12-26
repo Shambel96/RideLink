@@ -101,12 +101,12 @@ export const Badge: React.FC<BadgeProps> = ({
   }
 
   const variantStyles = {
-    neutral: 'bg-slate-100 text-slate-700 border-slate-200',
-    success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    warning: 'bg-amber-50 text-amber-700 border-amber-200',
-    danger: 'bg-rose-50 text-rose-700 border-rose-200',
-    info: 'bg-sky-50 text-sky-700 border-sky-200',
-    accent: 'bg-electric-500/15 text-slate-950 font-semibold border-electric-500/40',
+    neutral: 'bg-muted text-body border-line',
+    success: 'bg-success-surface text-success-foreground border-success-line',
+    warning: 'bg-warning-surface text-warning-foreground border-warning-line',
+    danger: 'bg-danger-surface text-danger-foreground border-danger-line',
+    info: 'bg-info-surface text-info-foreground border-info-line',
+    accent: 'bg-electric-500/15 text-brand font-semibold border-electric-500/40',
   };
 
   const sizeStyles = {
@@ -121,16 +121,16 @@ export const Badge: React.FC<BadgeProps> = ({
       <span
         className={`w-1.5 h-1.5 rounded-full ${
           resolvedVariant === 'success'
-            ? 'bg-emerald-500'
+            ? 'bg-success-foreground'
             : resolvedVariant === 'warning'
-            ? 'bg-amber-500'
+            ? 'bg-warning-foreground'
             : resolvedVariant === 'danger'
-            ? 'bg-rose-500'
+            ? 'bg-danger-foreground'
             : resolvedVariant === 'accent'
-            ? 'bg-electric-600'
+            ? 'bg-brand'
             : resolvedVariant === 'info'
-            ? 'bg-sky-500'
-            : 'bg-slate-400'
+            ? 'bg-info-foreground'
+            : 'bg-muted-foreground'
         }`}
       />
       {label}

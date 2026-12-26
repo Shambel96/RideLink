@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Shield,
   Menu,
@@ -9,13 +9,12 @@ import {
   LogOut,
   ChevronDown,
   LayoutDashboard,
-  Moon,
-  Sun,
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { Modal } from '../components/ui/Modal';
+import { ThemeToggle } from '../components/ui/ThemeToggle';
 
 export const Navbar: React.FC = () => {
   const { user, isAuthenticated, activeRole, setActiveRole, logout } =
@@ -23,11 +22,7 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem('ridelink-theme') === 'dark',
-  );
   const navigate = useNavigate();
-  const location = useLocation();
 
   const handleLogout = async () => {
     await logout();
@@ -45,7 +40,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-line/80 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
@@ -54,10 +49,10 @@ export const Navbar: React.FC = () => {
               <Car className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div className="flex items-baseline">
-              <span className="text-xl font-extrabold tracking-tight text-slate-950">
+              <span className="text-xl font-extrabold tracking-tight text-heading">
                 Ride
               </span>
-              <span className="text-xl font-extrabold tracking-tight text-electric-600">
+              <span className="text-xl font-extrabold tracking-tight text-brand">
                 Link
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-electric-500 ml-0.5" />
@@ -68,61 +63,33 @@ export const Navbar: React.FC = () => {
           <nav className="hidden md:flex items-center gap-8">
             <Link
               to="/book"
-              className="text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors"
+              className="text-sm font-semibold text-body hover:text-heading transition-colors"
             >
               Book a Ride
             </Link>
             <Link
               to="/driver/onboarding"
-              className="text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors"
+              className="text-sm font-semibold text-body hover:text-heading transition-colors"
             >
               Drive with Us
             </Link>
             <a
               href="#safety"
-              className="text-sm font-semibold text-slate-700 hover:text-slate-950 transition-colors flex items-center gap-1.5"
+              className="text-sm font-semibold text-body hover:text-heading transition-colors flex items-center gap-1.5"
             >
-              <Shield className="w-4 h-4 text-emerald-600" />
+              <Shield className="w-4 h-4 text-success-foreground" />
               Safety
             </a>
           </nav>
 
           {/* User Controls */}
           <div className="hidden md:flex items-center gap-4">
-            {location.pathname === '/' && (
-              <button
-                type="button"
-                onClick={() =>
-                  setDarkMode((current) => {
-                    const next = !current;
-                    localStorage.setItem(
-                      'ridelink-theme',
-                      next ? 'dark' : 'light',
-                    );
-                    window.dispatchEvent(
-                      new CustomEvent('ridelink-theme-change', {
-                        detail: next,
-                      }),
-                    );
-                    return next;
-                  })
-                }
-                className="p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors"
-                aria-label={`Switch to ${darkMode ? 'day' : 'night'} mode`}
-                title={`Switch to ${darkMode ? 'day' : 'night'} mode`}
-              >
-                {darkMode ? (
-                  <Sun className="w-4 h-4" />
-                ) : (
-                  <Moon className="w-4 h-4" />
-                )}
-              </button>
-            )}
+            <ThemeToggle />
             {isAuthenticated && user ? (
               <div className="flex items-center gap-3">
                 {/* Multi-role Switcher */}
                 {user.roles && user.roles.length > 1 && (
-                  <div className="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200 text-xs">
+                  <div className="flex items-center bg-muted rounded-xl p-1 border border-line text-xs">
                     {user.roles.map((role) => (
                       <button
                         key={role}
@@ -134,8 +101,8 @@ export const Navbar: React.FC = () => {
                         }}
                         className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
                           activeRole === role
-                            ? 'bg-white text-slate-950 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-surface text-heading shadow-xs'
+                            : 'text-secondary hover:text-heading'
                         }`}
                       >
                         {role === 'ADMIN'
@@ -163,23 +130,23 @@ export const Navbar: React.FC = () => {
                 <div className="relative">
                   <button
                     onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                    className="flex items-center gap-2 p-1.5 pl-3 pr-2 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-colors"
+                    className="flex items-center gap-2 p-1.5 pl-3 pr-2 rounded-xl bg-canvas border border-line hover:bg-muted transition-colors"
                   >
                     <div className="text-left">
-                      <p className="text-xs font-bold text-slate-900 leading-tight">
+                      <p className="text-xs font-bold text-heading leading-tight">
                         {user.name}
                       </p>
-                      <p className="text-[10px] text-slate-500 capitalize">
+                      <p className="text-[10px] text-secondary capitalize">
                         {activeRole?.toLowerCase()}
                       </p>
                     </div>
-                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                    <ChevronDown className="w-4 h-4 text-muted-foreground" />
                   </button>
 
                   {userDropdownOpen && (
-                    <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                      <div className="px-4 py-2 border-b border-slate-100">
-                        <p className="text-xs font-semibold text-slate-900">
+                    <div className="absolute right-0 mt-2 w-52 bg-surface rounded-2xl shadow-xl border border-divider py-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                      <div className="px-4 py-2 border-b border-divider">
+                        <p className="text-xs font-semibold text-heading">
                           {user.email}
                         </p>
                         <Badge
@@ -191,9 +158,9 @@ export const Navbar: React.FC = () => {
                       <Link
                         to="/profile"
                         onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-body hover:bg-canvas"
                       >
-                        <User className="w-4 h-4 text-slate-400" />
+                        <User className="w-4 h-4 text-muted-foreground" />
                         Profile Settings
                       </Link>
                       <button
@@ -201,9 +168,9 @@ export const Navbar: React.FC = () => {
                           setUserDropdownOpen(false);
                           openLogoutModal();
                         }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                        className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-danger-foreground hover:bg-danger-surface"
                       >
-                        <LogOut className="w-4 h-4 text-rose-500" />
+                        <LogOut className="w-4 h-4 text-danger-foreground" />
                         Sign Out
                       </button>
                     </div>
@@ -228,38 +195,10 @@ export const Navbar: React.FC = () => {
 
           {/* Mobile menu trigger */}
           <div className="flex items-center gap-2 md:hidden">
-            {location.pathname === '/' && (
-              <button
-                type="button"
-                onClick={() =>
-                  setDarkMode((current) => {
-                    const next = !current;
-                    localStorage.setItem(
-                      'ridelink-theme',
-                      next ? 'dark' : 'light',
-                    );
-                    window.dispatchEvent(
-                      new CustomEvent('ridelink-theme-change', {
-                        detail: next,
-                      }),
-                    );
-                    return next;
-                  })
-                }
-                className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                aria-label={`Switch to ${darkMode ? 'day' : 'night'} mode`}
-                title={`Switch to ${darkMode ? 'day' : 'night'} mode`}
-              >
-                {darkMode ? (
-                  <Sun className="w-4 h-4" />
-                ) : (
-                  <Moon className="w-4 h-4" />
-                )}
-              </button>
-            )}
+            <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              className="p-2 rounded-xl text-secondary hover:text-heading hover:bg-muted"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? (
@@ -274,27 +213,27 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3">
+        <div className="md:hidden border-t border-line bg-surface px-4 pt-3 pb-6 space-y-3">
           <Link
             to="/book"
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50"
+            className="block px-3 py-2 rounded-xl text-base font-semibold text-heading hover:bg-canvas"
           >
             Book a Ride
           </Link>
           <Link
             to="/driver/onboarding"
             onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50"
+            className="block px-3 py-2 rounded-xl text-base font-semibold text-heading hover:bg-canvas"
           >
             Drive with Us
           </Link>
 
           {isAuthenticated && user ? (
-            <div className="pt-3 border-t border-slate-100 space-y-2">
+            <div className="pt-3 border-t border-divider space-y-2">
               <div className="px-3 py-1">
-                <p className="text-sm font-bold text-slate-900">{user.name}</p>
-                <p className="text-xs text-slate-500">{user.email}</p>
+                <p className="text-sm font-bold text-heading">{user.name}</p>
+                <p className="text-xs text-secondary">{user.email}</p>
               </div>
               <Link
                 to={getDashboardLink()}
@@ -307,7 +246,7 @@ export const Navbar: React.FC = () => {
               </Link>
               <Button
                 variant="outline"
-                className="w-full text-rose-600 border-rose-200"
+                className="w-full text-danger-foreground border-danger-line"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   openLogoutModal();
@@ -317,7 +256,7 @@ export const Navbar: React.FC = () => {
               </Button>
             </div>
           ) : (
-            <div className="pt-3 border-t border-slate-100">
+            <div className="pt-3 border-t border-divider">
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}

@@ -40,7 +40,7 @@ export const PassengerDashboard: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="relative rounded-3xl bg-slate-950 text-white p-6 sm:p-8 overflow-hidden border border-slate-800 shadow-xl">
+      <div className="theme-dark relative rounded-3xl bg-slate-950 text-white p-6 sm:p-8 overflow-hidden border border-slate-800 shadow-xl">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-electric-500">
@@ -49,14 +49,14 @@ export const PassengerDashboard: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Hello, {user?.name}!
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-xl">
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
               Where would you like to go today? Pick your destination on our live map or view your trip history.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <Link to="/book">
-              <Button variant="accent" size="lg" className="font-bold text-slate-950" leftIcon={<PlusCircle className="w-5 h-5" />}>
+              <Button variant="accent" size="lg" className="font-bold text-charcoal-950" leftIcon={<PlusCircle className="w-5 h-5" />}>
                 Request a Ride
               </Button>
             </Link>
@@ -66,9 +66,9 @@ export const PassengerDashboard: React.FC = () => {
 
       {/* Active Ride Banner if currently in a ride */}
       {activeRide && (
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-electric-500/20 via-slate-900 to-slate-950 border border-electric-500/40 text-white shadow-limeGlow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="theme-dark p-5 rounded-2xl bg-slate-950 bg-gradient-to-r from-electric-500/20 via-slate-900 to-slate-950 border border-electric-500/40 text-white shadow-limeGlow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-electric-500 text-slate-950 flex items-center justify-center font-bold shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-electric-500 text-charcoal-950 flex items-center justify-center font-bold shrink-0">
               <Car className="w-6 h-6 stroke-[2.2]" />
             </div>
             <div>
@@ -96,40 +96,40 @@ export const PassengerDashboard: React.FC = () => {
       {/* Metrics Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <Card variant="elevated" className="space-y-2">
-          <div className="flex items-center justify-between text-slate-500">
+          <div className="flex items-center justify-between text-secondary">
             <span className="text-xs font-bold uppercase tracking-wider">Total Rides Taken</span>
-            <Compass className="w-4 h-4 text-slate-400" />
+            <Compass className="w-4 h-4 text-muted-foreground" />
           </div>
-          <p className="text-2xl font-black text-slate-900">{data?.total ?? 0}</p>
-          <p className="text-[11px] text-slate-400">All registered trips on your account</p>
+          <p className="text-2xl font-black text-heading">{data?.total ?? 0}</p>
+          <p className="text-[11px] text-muted-foreground">All registered trips on your account</p>
         </Card>
 
         <Card variant="elevated" className="space-y-2">
-          <div className="flex items-center justify-between text-slate-500">
+          <div className="flex items-center justify-between text-secondary">
             <span className="text-xs font-bold uppercase tracking-wider">Completed Safely</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            <CheckCircle2 className="w-4 h-4 text-success-foreground" />
           </div>
-          <p className="text-2xl font-black text-slate-900">{completedRides.length}</p>
-          <p className="text-[11px] text-slate-400">Successful arrivals at destination</p>
+          <p className="text-2xl font-black text-heading">{completedRides.length}</p>
+          <p className="text-[11px] text-muted-foreground">Successful arrivals at destination</p>
         </Card>
 
         <Card variant="elevated" className="space-y-2">
-          <div className="flex items-center justify-between text-slate-500">
+          <div className="flex items-center justify-between text-secondary">
             <span className="text-xs font-bold uppercase tracking-wider">Total Spent</span>
-            <CreditCard className="w-4 h-4 text-electric-600" />
+            <CreditCard className="w-4 h-4 text-brand" />
           </div>
-          <p className="text-2xl font-black text-slate-900">
-            {totalSpent.toFixed(2)} <span className="text-xs font-semibold text-slate-500">ETB</span>
+          <p className="text-2xl font-black text-heading">
+            {totalSpent.toFixed(2)} <span className="text-xs font-semibold text-secondary">ETB</span>
           </p>
-          <p className="text-[11px] text-slate-400">Calculated transparent fare volume</p>
+          <p className="text-[11px] text-muted-foreground">Calculated transparent fare volume</p>
         </Card>
       </div>
 
       {/* Recent Rides Table / List */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900">Recent Rides</h2>
-          <Link to="/passenger/history" className="text-xs font-bold text-slate-700 hover:text-slate-950 flex items-center gap-1">
+          <h2 className="text-lg font-bold text-heading">Recent Rides</h2>
+          <Link to="/passenger/history" className="text-xs font-bold text-body hover:text-heading flex items-center gap-1">
             <span>View Full History</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -155,31 +155,31 @@ export const PassengerDashboard: React.FC = () => {
               <Card
                 key={ride.id}
                 variant="default"
-                className="p-4 sm:p-5 hover:border-slate-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-4 sm:p-5 hover:border-control transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="flex items-start sm:items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center text-body shrink-0">
                     <Car className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-slate-400">
+                      <span className="text-xs font-mono text-muted-foreground">
                         {new Date(ride.requestedAt).toLocaleDateString()}
                       </span>
                       <Badge status={ride.status} size="sm" />
                     </div>
-                    <p className="text-xs text-slate-600 font-medium">
+                    <p className="text-xs text-secondary font-medium">
                       Pickup: {Number(ride.pickupLatitude).toFixed(4)}, {Number(ride.pickupLongitude).toFixed(4)} → Dest: {Number(ride.destinationLatitude).toFixed(4)}, {Number(ride.destinationLongitude).toFixed(4)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                <div className="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-divider">
                   <div className="text-right">
-                    <p className="text-sm font-black text-slate-900">
+                    <p className="text-sm font-black text-heading">
                       {Number(ride.fare || 0).toFixed(2)} {ride.currency}
                     </p>
-                    <p className="text-[10px] text-slate-400">
+                    <p className="text-[10px] text-muted-foreground">
                       {ride.driver ? `Driver: ${ride.driver.user.name}` : 'No driver assigned'}
                     </p>
                   </div>

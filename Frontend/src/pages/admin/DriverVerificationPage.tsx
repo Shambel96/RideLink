@@ -83,12 +83,12 @@ export const DriverVerificationPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
             Driver Verification Queue
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-secondary mt-1">
             Review submitted government license documents and approve, reject, or suspend drivers
           </p>
         </div>
@@ -103,10 +103,10 @@ export const DriverVerificationPage: React.FC = () => {
                   setStatusFilter(status);
                   setPage(1);
                 }}
-                className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-all shrink-0 ${
+                className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-shadow shrink-0 ${
                   statusFilter === status
-                    ? 'bg-slate-950 text-white shadow-xs'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    ? 'bg-action text-action-foreground shadow-sm'
+                    : 'bg-surface text-secondary border border-line hover:bg-muted'
                 }`}
               >
                 {status === 'ALL' ? 'All Applicants' : status}
@@ -133,7 +133,7 @@ export const DriverVerificationPage: React.FC = () => {
         <Card variant="elevated" className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+              <thead className="bg-canvas text-secondary font-bold uppercase tracking-wider border-b border-line">
                 <tr>
                   <th className="py-3.5 px-6">Driver / Applicant</th>
                   <th className="py-3.5 px-4">License Identifier</th>
@@ -143,24 +143,24 @@ export const DriverVerificationPage: React.FC = () => {
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-divider">
                 {drivers.map((driver) => (
-                  <tr key={driver.id} className="hover:bg-slate-50/60 transition-colors">
+                  <tr key={driver.id} className="hover:bg-canvas/60 transition-colors">
                     <td className="py-4 px-6">
-                      <div className="font-bold text-slate-900">{driver.user?.name}</div>
-                      <div className="text-[11px] text-slate-400">{driver.user?.email}</div>
+                      <div className="font-bold text-heading">{driver.user?.name}</div>
+                      <div className="text-[11px] text-muted-foreground">{driver.user?.email}</div>
                     </td>
-                    <td className="py-4 px-4 font-mono font-bold text-slate-800">
+                    <td className="py-4 px-4 font-mono font-bold text-heading">
                       {driver.licenseNumber}
                     </td>
-                    <td className="py-4 px-4 text-slate-600">{driver.user?.phone}</td>
-                    <td className="py-4 px-4 text-slate-400">
+                    <td className="py-4 px-4 text-secondary">{driver.user?.phone}</td>
+                    <td className="py-4 px-4 text-muted-foreground">
                       {new Date(driver.createdAt).toLocaleDateString()}
                     </td>
                     <td className="py-4 px-4">
                       <Badge status={driver.verificationStatus} size="sm" />
                       {driver.rejectionReason && (
-                        <div className="text-[10px] text-rose-600 italic mt-0.5 max-w-[140px] truncate" title={driver.rejectionReason}>
+                        <div className="text-[10px] text-danger-foreground italic mt-0.5 max-w-[140px] truncate" title={driver.rejectionReason}>
                           Reason: {driver.rejectionReason}
                         </div>
                       )}
@@ -179,7 +179,7 @@ export const DriverVerificationPage: React.FC = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="text-rose-600 border-rose-200 hover:bg-rose-50"
+                          className="text-danger-foreground border-danger-line hover:bg-danger-surface"
                           onClick={() => handleOpenDecision(driver, 'REJECTED')}
                         >
                           Reject
@@ -189,7 +189,7 @@ export const DriverVerificationPage: React.FC = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="text-amber-600 border-amber-200 hover:bg-amber-50"
+                          className="text-warning-foreground border-warning-line hover:bg-warning-surface"
                           onClick={() => handleOpenDecision(driver, 'SUSPENDED')}
                         >
                           Suspend
@@ -206,8 +206,8 @@ export const DriverVerificationPage: React.FC = () => {
 
       {/* Pagination */}
       {data && data.totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-          <p className="text-xs text-slate-500">
+        <div className="flex items-center justify-between pt-4 border-t border-line">
+          <p className="text-xs text-secondary">
             Page {data.page} of {data.totalPages} (Total {data.total} drivers)
           </p>
           <div className="flex items-center gap-2">
@@ -257,14 +257,14 @@ export const DriverVerificationPage: React.FC = () => {
       >
         <div className="space-y-4">
           {actionError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+            <div className="p-3 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs">
               {actionError}
             </div>
           )}
 
           {decisionAction !== 'APPROVED' && (
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block">
+              <label className="text-xs font-bold uppercase tracking-wider text-body block">
                 Reason / Administrative Note (Optional)
               </label>
               <textarea
@@ -272,12 +272,12 @@ export const DriverVerificationPage: React.FC = () => {
                 onChange={(e) => setRejectionReason(e.target.value)}
                 rows={3}
                 placeholder="e.g. Incomplete license documentation or temporary suspension..."
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-900 focus:outline-none focus:border-slate-900"
+                className="w-full rounded-xl border border-control bg-surface p-2.5 text-xs text-heading placeholder:text-muted-foreground focus:outline-none focus:border-focus"
               />
             </div>
           )}
 
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-secondary">
             {decisionAction === 'APPROVED'
               ? 'Approving will grant this user driver privileges, allowing them to register vehicles and accept ride requests.'
               : 'This decision will update the driver record immediately.'}

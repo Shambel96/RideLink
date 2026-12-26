@@ -100,9 +100,9 @@ export const DriverAvailabilityPage: React.FC = () => {
   if (!driver) {
     return (
       <div className="p-8 text-center max-w-md mx-auto space-y-4">
-        <AlertTriangle className="w-12 h-12 text-rose-500 mx-auto" />
-        <h2 className="text-xl font-bold text-slate-900">Driver Account Required</h2>
-        <p className="text-xs text-slate-500">
+        <AlertTriangle className="w-12 h-12 text-danger-foreground mx-auto" />
+        <h2 className="text-xl font-bold text-heading">Driver Account Required</h2>
+        <p className="text-xs text-secondary">
           Please apply through driver onboarding first before managing availability.
         </p>
       </div>
@@ -112,28 +112,28 @@ export const DriverAvailabilityPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
           Driver Availability & GPS Telemetry
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+        <p className="text-xs sm:text-sm text-secondary mt-1">
           Toggle your dispatch status and calibrate your live coordinates to receive nearby trip requests
         </p>
       </div>
 
       {apiError && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2.5">
+        <div className="p-4 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs flex items-center gap-2.5">
           <AlertTriangle className="w-5 h-5 shrink-0" />
           <span>{apiError}</span>
         </div>
       )}
 
       {!isApproved && (
-        <Card variant="bordered" className="p-5 border-amber-300 bg-amber-50/50 space-y-2">
-          <div className="flex items-center gap-2 text-amber-800 font-bold text-sm">
-            <ShieldAlert className="w-4 h-4 text-amber-600" />
+        <Card variant="bordered" className="p-5 border-warning-line bg-warning-surface/50 space-y-2">
+          <div className="flex items-center gap-2 text-warning-foreground font-bold text-sm">
+            <ShieldAlert className="w-4 h-4 text-warning-foreground" />
             <span>Driver Verification Pending</span>
           </div>
-          <p className="text-xs text-amber-700 leading-relaxed">
+          <p className="text-xs text-warning-foreground leading-relaxed">
             Only <b>APPROVED</b> drivers are authorized to switch to AVAILABLE. Your current status is{' '}
             <b>{driver.verificationStatus}</b>. Once approved by our team, you will be able to go online.
           </p>
@@ -142,13 +142,13 @@ export const DriverAvailabilityPage: React.FC = () => {
 
       {/* Main Switch Card */}
       <Card variant="elevated" className="p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-divider">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Current Dispatch State
             </span>
             <div className="flex items-center gap-3 mt-1">
-              <span className="text-xl font-black text-slate-900">
+              <span className="text-xl font-black text-heading">
                 {driver.availabilityStatus}
               </span>
               <Badge status={driver.availabilityStatus} />
@@ -183,8 +183,8 @@ export const DriverAvailabilityPage: React.FC = () => {
         {/* GPS Coordinates Section */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-slate-500" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-body flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-secondary" />
               Live Driver Coordinates
             </h3>
             <Button
@@ -199,14 +199,14 @@ export const DriverAvailabilityPage: React.FC = () => {
           </div>
 
           {gpsError && (
-            <p className="text-xs text-amber-600 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+            <p className="text-xs text-warning-foreground bg-warning-surface p-2.5 rounded-lg border border-warning-line">
               {gpsError}
             </p>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Latitude</span>
+            <div className="p-4 rounded-xl bg-canvas border border-line space-y-1">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase">Latitude</span>
               <input
                 type="number"
                 step="0.0001"
@@ -214,12 +214,12 @@ export const DriverAvailabilityPage: React.FC = () => {
                 onChange={(e) =>
                   setManualCoords({ ...manualCoords, lat: parseFloat(e.target.value) || 0 })
                 }
-                className="w-full bg-transparent font-mono text-base font-bold text-slate-900 focus:outline-none"
+                className="w-full bg-transparent font-mono text-base font-bold text-heading focus:outline-none"
               />
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase">Longitude</span>
+            <div className="p-4 rounded-xl bg-canvas border border-line space-y-1">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase">Longitude</span>
               <input
                 type="number"
                 step="0.0001"
@@ -227,12 +227,12 @@ export const DriverAvailabilityPage: React.FC = () => {
                 onChange={(e) =>
                   setManualCoords({ ...manualCoords, lng: parseFloat(e.target.value) || 0 })
                 }
-                className="w-full bg-transparent font-mono text-base font-bold text-slate-900 focus:outline-none"
+                className="w-full bg-transparent font-mono text-base font-bold text-heading focus:outline-none"
               />
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
             Note: The RideLink dispatch engine uses these coordinates when passengers search for rides. Keep them updated when navigating the city.
           </p>
         </div>

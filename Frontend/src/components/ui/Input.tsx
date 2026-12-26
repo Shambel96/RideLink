@@ -19,13 +19,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full space-y-1.5 text-left">
         {label && (
-          <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+          <label htmlFor={inputId} className="block text-xs font-semibold uppercase tracking-wider text-body">
             {label}
           </label>
         )}
         <div className="relative rounded-xl shadow-xs">
           {leftIcon && (
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
               {leftIcon}
             </div>
           )}
@@ -33,12 +33,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             type={resolvedType}
-            className={`block w-full rounded-xl border transition-colors duration-150 text-sm py-2.5 px-3.5 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+            className={`block w-full rounded-xl border transition-colors duration-150 text-sm py-2.5 px-3.5 bg-surface text-heading placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-surface ${
               leftIcon ? 'pl-10' : ''
             } ${isPassword ? 'pr-10' : ''} ${
               error
-                ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200 text-rose-900'
-                : 'border-slate-300 hover:border-slate-400 focus:border-slate-900 focus:ring-slate-900/10'
+                ? 'border-rose-400 focus:border-rose-500 focus:ring-danger-line text-danger-foreground'
+                : 'border-control hover:border-control-hover focus:border-focus focus:ring-focus/10'
             } ${className}`}
             {...props}
           />
@@ -46,7 +46,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none"
+              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted-foreground hover:text-secondary focus:outline-none"
               tabIndex={-1}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
@@ -54,8 +54,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             </button>
           )}
         </div>
-        {error && <p className="text-xs text-rose-600 font-medium">{error}</p>}
-        {!error && helperText && <p className="text-xs text-slate-500">{helperText}</p>}
+        {error && <p className="text-xs text-danger-foreground font-medium">{error}</p>}
+        {!error && helperText && <p className="text-xs text-secondary">{helperText}</p>}
       </div>
     );
   }

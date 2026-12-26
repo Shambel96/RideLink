@@ -28,16 +28,6 @@ export const LandingPage: React.FC = () => {
   const { isAuthenticated, user } = useAuthStore();
   const [pickup, setPickup] = useState('Bole Medhanialem, Addis Ababa');
   const [destination, setDestination] = useState('Meskel Square, Addis Ababa');
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem('ridelink-theme') === 'dark',
-  );
-  useEffect(() => {
-    const handleThemeChange = (event: Event) => {
-      setDarkMode((event as CustomEvent<boolean>).detail);
-    };
-    window.addEventListener('ridelink-theme-change', handleThemeChange);
-    return () => window.removeEventListener('ridelink-theme-change', handleThemeChange);
-  }, []);
 
   const [showVideo, setShowVideo] = useState(false);
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
@@ -121,9 +111,9 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className={`landing-page relative overflow-hidden ${darkMode ? 'landing-theme-dark' : 'bg-slate-50'}`}>
+    <div className="landing-page relative overflow-hidden bg-canvas">
       {/* Hero Section — full screen height below navbar */}
-      <section className="hero-section relative text-white min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex items-center overflow-hidden py-8 sm:py-12">
+      <section className="theme-dark hero-section relative text-white min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] flex items-center overflow-hidden py-8 sm:py-12">
         {/* ── Cinematic background video playlist & poster ──────────── */}
         {/* Static poster fallback — z-index:0, sits BEHIND the videos */}
         <div className="hero-bg-poster" aria-hidden="true" />
@@ -191,7 +181,7 @@ export const LandingPage: React.FC = () => {
                 </span>
               </h1>
 
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 Verified drivers · Live GPS · Transparent ETB fares
               </p>
 
@@ -232,7 +222,7 @@ export const LandingPage: React.FC = () => {
                       type="submit"
                       variant="accent"
                       size="lg"
-                      className="w-full sm:flex-1 font-bold text-slate-950"
+                      className="w-full sm:flex-1 font-bold text-charcoal-950"
                       rightIcon={<ArrowRight className="w-4 h-4" />}
                     >
                       Book Ride Now
@@ -267,17 +257,17 @@ export const LandingPage: React.FC = () => {
               </Card>
 
               {/* Trust badges — compact single row */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-electric-500" />
                   Background-Checked
                 </span>
-                <span className="text-slate-700">·</span>
+                <span className="text-body">·</span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-electric-500" />
                   &lt; 3 Min Pickup
                 </span>
-                <span className="text-slate-700">·</span>
+                <span className="text-body">·</span>
                 <span className="flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-electric-500" />
                   15 ETB Base Rate
@@ -334,13 +324,13 @@ export const LandingPage: React.FC = () => {
       {/* How it Works Section */}
       <section className="landing-content py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-secondary mb-2">
             Effortless Mobility
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-heading tracking-tight">
             How RideLink Works
           </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base">
+          <p className="mt-3 text-secondary text-sm sm:text-base">
             Engineered with precision to get you to your destination in three
             simple steps.
           </p>
@@ -354,10 +344,10 @@ export const LandingPage: React.FC = () => {
             <div className="w-12 h-12 rounded-2xl bg-slate-950 text-electric-500 flex items-center justify-center font-bold text-lg shadow-sm">
               1
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-heading">
               Pinpoint Pickup & Destination
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-secondary leading-relaxed">
               Use our interactive Leaflet map to select your route or type in
               readable landmarks. Instant ETB fare estimates appear right away.
             </p>
@@ -370,10 +360,10 @@ export const LandingPage: React.FC = () => {
             <div className="w-12 h-12 rounded-2xl bg-slate-950 text-electric-500 flex items-center justify-center font-bold text-lg shadow-sm">
               2
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-heading">
               Match with Verified Drivers
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-secondary leading-relaxed">
               Our backend dispatch assigns the nearest approved driver. Track
               vehicle model, plate number, and driver coordinates in real time.
             </p>
@@ -386,20 +376,20 @@ export const LandingPage: React.FC = () => {
             <div className="w-12 h-12 rounded-2xl bg-slate-950 text-electric-500 flex items-center justify-center font-bold text-lg shadow-sm">
               3
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-heading">
               Ride & Complete Safely
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-secondary leading-relaxed">
               Enjoy your ride with live status transitions:{' '}
-              <code className="text-xs bg-slate-100 px-1 py-0.5 rounded">
+              <code className="text-xs bg-muted px-1 py-0.5 rounded">
                 ARRIVED
               </code>{' '}
               →{' '}
-              <code className="text-xs bg-slate-100 px-1 py-0.5 rounded">
+              <code className="text-xs bg-muted px-1 py-0.5 rounded">
                 IN_PROGRESS
               </code>{' '}
               →{' '}
-              <code className="text-xs bg-slate-100 px-1 py-0.5 rounded">
+              <code className="text-xs bg-muted px-1 py-0.5 rounded">
                 COMPLETED
               </code>
               .
@@ -409,7 +399,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ── Live Dispatch Demo Section ─────────────────────────── */}
-      <section className="bg-slate-950 py-20 lg:py-28">
+      <section className="theme-dark bg-slate-950 py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Left: explanation */}
@@ -420,7 +410,7 @@ export const LandingPage: React.FC = () => {
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 Watch your ride come to life — before you even tap Book.
               </h2>
-              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+              <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
                 RideLink calculates your fare instantly using the Haversine
                 distance formula, matches you with the nearest verified driver,
                 and streams live GPS coordinates until your trip is complete.
@@ -470,7 +460,7 @@ export const LandingPage: React.FC = () => {
                         <div className="w-2 h-2 rounded-full bg-emerald-400" />
                       </div>
                       <div>
-                        <p className="text-[11px] text-slate-400">Pickup</p>
+                        <p className="text-[11px] text-muted-foreground">Pickup</p>
                         <p className="text-xs font-semibold text-white">Bole Medhanialem Church</p>
                       </div>
                     </div>
@@ -480,7 +470,7 @@ export const LandingPage: React.FC = () => {
                         <MapPin className="w-3.5 h-3.5 text-electric-500" />
                       </div>
                       <div>
-                        <p className="text-[11px] text-slate-400">Destination</p>
+                        <p className="text-[11px] text-muted-foreground">Destination</p>
                         <p className="text-xs font-semibold text-white">Meskel Square, Stadium</p>
                       </div>
                     </div>
@@ -488,13 +478,13 @@ export const LandingPage: React.FC = () => {
 
                   <div className="bg-slate-900 rounded-xl p-4 border border-slate-800 flex items-center justify-between">
                     <div>
-                      <p className="text-[11px] text-slate-400">Estimated Fare (Haversine)</p>
+                      <p className="text-[11px] text-muted-foreground">Estimated Fare (Haversine)</p>
                       <p className="text-xl font-extrabold text-white">
                         47.50 <span className="text-xs text-electric-500">ETB</span>
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[11px] text-slate-400">Estimated Time</p>
+                      <p className="text-[11px] text-muted-foreground">Estimated Time</p>
                       <p className="text-sm font-bold text-slate-200">~ 9 mins</p>
                     </div>
                   </div>
@@ -512,7 +502,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Safety Section */}
-      <section id="safety" className="py-20 bg-slate-900 text-white">
+      <section id="safety" className="theme-dark py-20 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -557,14 +547,14 @@ export const LandingPage: React.FC = () => {
                 <h4 className="font-bold text-white text-base">
                   Admin Oversight
                 </h4>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Manual driver approval and suspension capabilities
                 </p>
               </div>
               <div className="p-6 rounded-2xl bg-slate-800/60 border border-slate-700/80">
                 <Navigation className="w-8 h-8 text-electric-500 mb-3" />
                 <h4 className="font-bold text-white text-base">Accurate GPS</h4>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Real-time coordinates with OpenStreetMap telemetry
                 </p>
               </div>
@@ -573,7 +563,7 @@ export const LandingPage: React.FC = () => {
                 <h4 className="font-bold text-white text-base">
                   Ride Timestamps
                 </h4>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Audit trail with requested, started, and completed records
                 </p>
               </div>
@@ -582,7 +572,7 @@ export const LandingPage: React.FC = () => {
                 <h4 className="font-bold text-white text-base">
                   Fleet Variety
                 </h4>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Sedans, SUVs, Minivans, and Motorcycles supported
                 </p>
               </div>
@@ -593,7 +583,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Driver CTA Section */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl bg-slate-950 text-white p-8 sm:p-14 overflow-hidden border border-slate-800 shadow-2xl">
+        <div className="theme-dark relative rounded-3xl bg-slate-950 text-white p-8 sm:p-14 overflow-hidden border border-slate-800 shadow-2xl">
           <div className="relative z-10 max-w-2xl space-y-4">
             <span className="text-xs font-bold uppercase tracking-widest text-electric-500">
               Drive on Your Terms

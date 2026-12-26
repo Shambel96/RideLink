@@ -23,19 +23,19 @@ export const UsersPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
             User Directory
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-secondary mt-1">
             Browse all registered platform passengers, drivers, and administrators
           </p>
         </div>
 
         {/* Search Input */}
         <div className="relative max-w-xs w-full">
-          <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-3 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search name, email, phone..."
@@ -44,7 +44,7 @@ export const UsersPage: React.FC = () => {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-full bg-white border border-slate-300 rounded-xl py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+            className="w-full bg-surface border border-control rounded-xl py-2 pl-9 pr-3 text-xs text-heading placeholder:text-muted-foreground focus:outline-none focus:border-focus"
           />
         </div>
       </div>
@@ -70,7 +70,7 @@ export const UsersPage: React.FC = () => {
         <Card variant="elevated" className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+              <thead className="bg-canvas text-secondary font-bold uppercase tracking-wider border-b border-line">
                 <tr>
                   <th className="py-3.5 px-6">User</th>
                   <th className="py-3.5 px-4">Contact Phone</th>
@@ -79,14 +79,14 @@ export const UsersPage: React.FC = () => {
                   <th className="py-3.5 px-6 text-right">Joined Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-divider">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-50/60 transition-colors">
+                  <tr key={u.id} className="hover:bg-canvas/60 transition-colors">
                     <td className="py-4 px-6">
-                      <div className="font-bold text-slate-900">{u.name}</div>
-                      <div className="text-[11px] text-slate-400">{u.email}</div>
+                      <div className="font-bold text-heading">{u.name}</div>
+                      <div className="text-[11px] text-muted-foreground">{u.email}</div>
                     </td>
-                    <td className="py-4 px-4 text-slate-600 font-mono">{u.phone}</td>
+                    <td className="py-4 px-4 text-secondary font-mono">{u.phone}</td>
                     <td className="py-4 px-4">
                       <div className="flex flex-wrap gap-1">
                         {u.roles?.map((r) => (
@@ -98,10 +98,10 @@ export const UsersPage: React.FC = () => {
                       {u.driver ? (
                         <Badge status={u.driver.verificationStatus} size="sm" />
                       ) : (
-                        <span className="text-slate-400 text-[11px]">N/A</span>
+                        <span className="text-muted-foreground text-[11px]">N/A</span>
                       )}
                     </td>
-                    <td className="py-4 px-6 text-right text-slate-400">
+                    <td className="py-4 px-6 text-right text-muted-foreground">
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
                   </tr>
@@ -114,8 +114,8 @@ export const UsersPage: React.FC = () => {
 
       {/* Pagination */}
       {data && data.totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-          <p className="text-xs text-slate-500">
+        <div className="flex items-center justify-between pt-4 border-t border-line">
+          <p className="text-xs text-secondary">
             Page {data.page} of {data.totalPages} (Total {data.total} users)
           </p>
           <div className="flex items-center gap-2">

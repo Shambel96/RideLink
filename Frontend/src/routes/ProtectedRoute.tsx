@@ -13,9 +13,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-white">
+      <div className="theme-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center text-white">
         <Loader2 className="w-8 h-8 animate-spin text-electric-500 mb-4" />
-        <p className="text-sm text-slate-400 font-medium">Validating RideLink Session...</p>
+        <p className="text-sm text-muted-foreground font-medium">Validating RideLink Session...</p>
       </div>
     );
   }

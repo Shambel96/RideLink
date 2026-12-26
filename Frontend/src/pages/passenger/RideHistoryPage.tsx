@@ -43,12 +43,12 @@ export const RideHistoryPage: React.FC<RideHistoryProps> = ({ role = 'passenger'
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
             {role === 'driver' ? 'Driver Trip Log' : 'My Ride History'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-secondary mt-0.5">
             View completed, active, and past ride receipts and route details
           </p>
         </div>
@@ -60,10 +60,10 @@ export const RideHistoryPage: React.FC<RideHistoryProps> = ({ role = 'passenger'
               <button
                 key={status}
                 onClick={() => setStatusFilter(status)}
-                className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-all shrink-0 ${
+                className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-shadow shrink-0 ${
                   statusFilter === status
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                    ? 'bg-action text-action-foreground shadow-sm'
+                    : 'bg-surface text-secondary border border-line hover:bg-muted'
                 }`}
               >
                 {status === 'ALL' ? 'All Rides' : status.replace('_', ' ')}
@@ -101,28 +101,28 @@ export const RideHistoryPage: React.FC<RideHistoryProps> = ({ role = 'passenger'
               <div className="space-y-3 flex-1">
                 <div className="flex items-center gap-2.5">
                   <Badge status={ride.status} />
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-muted-foreground font-mono">
                     {new Date(ride.requestedAt).toLocaleString([], {
                       dateStyle: 'medium',
                       timeStyle: 'short',
                     })}
                   </span>
-                  <span className="text-xs text-slate-300">|</span>
-                  <span className="text-xs text-slate-500 font-mono truncate max-w-[120px]">
+                  <span className="text-xs text-muted-foreground">|</span>
+                  <span className="text-xs text-secondary font-mono truncate max-w-[120px]">
                     ID: {ride.id.slice(0, 8)}...
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <div className="flex items-center gap-2 text-slate-700">
+                  <div className="flex items-center gap-2 text-body">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                     <span className="truncate">
                       Pickup: {Number(ride.pickupLatitude).toFixed(4)},{' '}
                       {Number(ride.pickupLongitude).toFixed(4)}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-slate-700">
-                    <MapPin className="w-3.5 h-3.5 text-electric-600 shrink-0" />
+                  <div className="flex items-center gap-2 text-body">
+                    <MapPin className="w-3.5 h-3.5 text-brand shrink-0" />
                     <span className="truncate">
                       Dest: {Number(ride.destinationLatitude).toFixed(4)},{' '}
                       {Number(ride.destinationLongitude).toFixed(4)}
@@ -131,7 +131,7 @@ export const RideHistoryPage: React.FC<RideHistoryProps> = ({ role = 'passenger'
                 </div>
 
                 {ride.driver && (
-                  <div className="text-[11px] text-slate-500 flex items-center gap-3">
+                  <div className="text-[11px] text-secondary flex items-center gap-3">
                     <span>Driver: <b>{ride.driver.user.name}</b></span>
                     {ride.vehicle && (
                       <span>
@@ -142,12 +142,12 @@ export const RideHistoryPage: React.FC<RideHistoryProps> = ({ role = 'passenger'
                 )}
               </div>
 
-              <div className="flex items-center justify-between md:justify-end gap-6 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
+              <div className="flex items-center justify-between md:justify-end gap-6 pt-3 md:pt-0 border-t md:border-t-0 border-divider">
                 <div className="text-left md:text-right">
-                  <p className="text-xs text-slate-400">Fare Amount</p>
-                  <p className="text-lg font-black text-slate-900">
+                  <p className="text-xs text-muted-foreground">Fare Amount</p>
+                  <p className="text-lg font-black text-heading">
                     {Number(ride.fare || 0).toFixed(2)}{' '}
-                    <span className="text-xs text-electric-600 font-bold">{ride.currency}</span>
+                    <span className="text-xs text-brand font-bold">{ride.currency}</span>
                   </p>
                 </div>
                 <Link to={`/rides/${ride.id}`}>
@@ -163,8 +163,8 @@ export const RideHistoryPage: React.FC<RideHistoryProps> = ({ role = 'passenger'
 
       {/* Pagination Controls */}
       {data && data.totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-          <p className="text-xs text-slate-500">
+        <div className="flex items-center justify-between pt-4 border-t border-line">
+          <p className="text-xs text-secondary">
             Showing page <b>{data.page}</b> of <b>{data.totalPages}</b> (Total {data.total} trips)
           </p>
           <div className="flex items-center gap-2">

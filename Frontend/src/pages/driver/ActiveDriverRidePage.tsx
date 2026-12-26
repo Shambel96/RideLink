@@ -60,9 +60,9 @@ export const ActiveDriverRidePage: React.FC = () => {
   if (isError || !ride) {
     return (
       <div className="p-8 text-center max-w-md mx-auto space-y-4">
-        <AlertTriangle className="w-12 h-12 text-rose-500 mx-auto" />
-        <h2 className="text-xl font-bold text-slate-900">Trip Not Found</h2>
-        <p className="text-xs text-slate-500">
+        <AlertTriangle className="w-12 h-12 text-danger-foreground mx-auto" />
+        <h2 className="text-xl font-bold text-heading">Trip Not Found</h2>
+        <p className="text-xs text-secondary">
           This ride dispatch could not be loaded or you are not assigned as the driver.
         </p>
         <Link to="/driver">
@@ -77,21 +77,21 @@ export const ActiveDriverRidePage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div className="flex items-center gap-3">
           <Link to="/driver">
-            <button className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-colors">
+            <button className="p-2 rounded-xl text-secondary hover:bg-muted transition-colors">
               <ArrowLeft className="w-5 h-5" />
             </button>
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-heading">
                 Driver Dispatch Cockpit
               </h1>
               <Badge status={ride.status} />
             </div>
-            <p className="text-xs text-slate-500 font-mono mt-0.5">Ride #{ride.id.slice(0, 8)}</p>
+            <p className="text-xs text-secondary font-mono mt-0.5">Ride #{ride.id.slice(0, 8)}</p>
           </div>
         </div>
 
@@ -103,7 +103,7 @@ export const ActiveDriverRidePage: React.FC = () => {
       </div>
 
       {actionError && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{actionError}</span>
         </div>
@@ -142,7 +142,7 @@ export const ActiveDriverRidePage: React.FC = () => {
           {/* Action Trigger Card */}
           <Card variant="dark" className="p-6 bg-slate-950 border-slate-800 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Lifecycle Action
               </span>
               <span className="text-xs text-electric-400 font-semibold font-mono">
@@ -158,7 +158,7 @@ export const ActiveDriverRidePage: React.FC = () => {
                 <Button
                   variant="accent"
                   size="lg"
-                  className="w-full font-bold text-slate-950"
+                  className="w-full font-bold text-charcoal-950"
                   isLoading={updateStatusMutation.isPending}
                   onClick={() => updateStatusMutation.mutate('DRIVER_ARRIVED')}
                 >
@@ -175,7 +175,7 @@ export const ActiveDriverRidePage: React.FC = () => {
                 <Button
                   variant="accent"
                   size="lg"
-                  className="w-full font-bold text-slate-950"
+                  className="w-full font-bold text-charcoal-950"
                   isLoading={updateStatusMutation.isPending}
                   onClick={() => updateStatusMutation.mutate('IN_PROGRESS')}
                 >
@@ -192,7 +192,7 @@ export const ActiveDriverRidePage: React.FC = () => {
                 <Button
                   variant="accent"
                   size="lg"
-                  className="w-full font-bold text-slate-950"
+                  className="w-full font-bold text-charcoal-950"
                   isLoading={updateStatusMutation.isPending}
                   onClick={() => updateStatusMutation.mutate('COMPLETED')}
                 >
@@ -222,8 +222,8 @@ export const ActiveDriverRidePage: React.FC = () => {
 
           {/* Passenger Information */}
           <Card variant="elevated" className="p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+            <div className="flex items-center justify-between pb-3 border-b border-divider">
+              <span className="text-xs font-bold uppercase tracking-wider text-secondary">
                 Passenger Details
               </span>
             </div>
@@ -233,17 +233,17 @@ export const ActiveDriverRidePage: React.FC = () => {
                 {ride.passenger?.name.charAt(0).toUpperCase()}
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">{ride.passenger?.name}</h4>
-                <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
-                  <Phone className="w-3.5 h-3.5 text-slate-400" />
+                <h4 className="text-sm font-bold text-heading">{ride.passenger?.name}</h4>
+                <p className="text-xs text-secondary flex items-center gap-1.5 mt-0.5">
+                  <Phone className="w-3.5 h-3.5 text-muted-foreground" />
                   <span>{ride.passenger?.phone}</span>
                 </p>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-              <div className="text-xs text-slate-500">Agreed Fare</div>
-              <div className="text-base font-extrabold text-slate-900">
+            <div className="pt-2 border-t border-divider flex items-center justify-between">
+              <div className="text-xs text-secondary">Agreed Fare</div>
+              <div className="text-base font-extrabold text-heading">
                 {Number(ride.fare || 0).toFixed(2)} {ride.currency}
               </div>
             </div>

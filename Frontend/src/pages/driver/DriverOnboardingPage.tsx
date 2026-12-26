@@ -75,10 +75,10 @@ export const DriverOnboardingPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
           Driver Onboarding & Verification
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+        <p className="text-xs sm:text-sm text-secondary mt-1">
           Apply to become an authorized RideLink driver and inspect your official verification status
         </p>
       </div>
@@ -86,12 +86,12 @@ export const DriverOnboardingPage: React.FC = () => {
       {/* If driver already has a profile registered */}
       {driverProfile ? (
         <Card variant="elevated" className="p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-divider">
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+              <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                 Official License ID
               </p>
-              <p className="text-xl font-mono font-extrabold text-slate-900 mt-0.5">
+              <p className="text-xl font-mono font-extrabold text-heading mt-0.5">
                 {driverProfile.licenseNumber}
               </p>
             </div>
@@ -100,7 +100,7 @@ export const DriverOnboardingPage: React.FC = () => {
 
           {/* Timeline */}
           <div className="space-y-6">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-body">
               Verification Progress Timeline
             </h3>
 
@@ -111,8 +111,8 @@ export const DriverOnboardingPage: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">Application Submitted</h4>
-                  <p className="text-xs text-slate-500">
+                  <h4 className="text-sm font-bold text-heading">Application Submitted</h4>
+                  <p className="text-xs text-secondary">
                     License document submitted on {new Date(driverProfile.createdAt).toLocaleDateString()}
                   </p>
                 </div>
@@ -126,8 +126,8 @@ export const DriverOnboardingPage: React.FC = () => {
                       ? 'bg-slate-950 text-emerald-400'
                       : driverProfile.verificationStatus === 'REJECTED' ||
                         driverProfile.verificationStatus === 'SUSPENDED'
-                      ? 'bg-rose-100 text-rose-600'
-                      : 'bg-amber-100 text-amber-600 animate-pulse'
+                      ? 'bg-danger-surface text-danger-foreground'
+                      : 'bg-warning-surface text-warning-foreground animate-pulse'
                   }`}
                 >
                   {driverProfile.verificationStatus === 'APPROVED' ? (
@@ -140,10 +140,10 @@ export const DriverOnboardingPage: React.FC = () => {
                   )}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">
+                  <h4 className="text-sm font-bold text-heading">
                     Administrative Compliance Review
                   </h4>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-secondary">
                     {driverProfile.verificationStatus === 'APPROVED'
                       ? `Approved by Platform Admin on ${
                           driverProfile.verifiedAt
@@ -166,15 +166,15 @@ export const DriverOnboardingPage: React.FC = () => {
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
                     driverProfile.verificationStatus === 'APPROVED'
-                      ? 'bg-electric-500 text-slate-950 font-bold'
-                      : 'bg-slate-100 text-slate-400'
+                      ? 'bg-electric-500 text-charcoal-950 font-bold'
+                      : 'bg-muted text-muted-foreground'
                   }`}
                 >
                   <Car className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">Vehicle Fleet & Dispatch</h4>
-                  <p className="text-xs text-slate-500">
+                  <h4 className="text-sm font-bold text-heading">Vehicle Fleet & Dispatch</h4>
+                  <p className="text-xs text-secondary">
                     {driverProfile.verificationStatus === 'APPROVED'
                       ? 'You are authorized to register vehicles, switch to AVAILABLE, and accept passenger rides.'
                       : 'Unlocks after compliance approval.'}
@@ -186,7 +186,7 @@ export const DriverOnboardingPage: React.FC = () => {
 
           {/* Quick Actions */}
           {driverProfile.verificationStatus === 'APPROVED' && (
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+            <div className="pt-4 border-t border-divider flex flex-wrap gap-3">
               <Link to="/driver/vehicles">
                 <Button variant="accent" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>
                   Manage Vehicles
@@ -204,17 +204,17 @@ export const DriverOnboardingPage: React.FC = () => {
         /* Application Form if not registered */
         <Card variant="elevated" className="p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-heading">
               Driver Application Form
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-secondary">
               Provide your government-issued driver license identifier to initiate background compliance.
             </p>
           </div>
 
           {apiError && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-danger-foreground shrink-0" />
               <span>{apiError}</span>
             </div>
           )}
@@ -233,7 +233,7 @@ export const DriverOnboardingPage: React.FC = () => {
               type="submit"
               variant="accent"
               size="lg"
-              className="w-full font-bold text-slate-950 mt-4"
+              className="w-full font-bold text-charcoal-950 mt-4"
               isLoading={registerDriverMutation.isPending}
               rightIcon={<ArrowRight className="w-5 h-5" />}
             >

@@ -115,24 +115,24 @@ export const ProfilePage: React.FC = () => {
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
           Account & Profile Settings
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
+        <p className="text-xs sm:text-sm text-secondary mt-1">
           Manage your credentials, phone number, and security preferences
         </p>
       </div>
 
       {/* Account Details Card */}
       <Card variant="elevated" className="p-6 sm:p-8 space-y-6">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-4 border-b border-divider">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-slate-950 text-electric-500 flex items-center justify-center font-bold text-xl shadow-subtle">
               {user?.name.charAt(0).toUpperCase()}
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">{user?.name}</h2>
-              <p className="text-xs text-slate-500">{user?.email}</p>
+              <h2 className="text-base font-bold text-heading">{user?.name}</h2>
+              <p className="text-xs text-secondary">{user?.email}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -144,19 +144,19 @@ export const ProfilePage: React.FC = () => {
 
         {/* Update Profile Form */}
         <form onSubmit={handleProfileSubmit((d) => updateProfileMutation.mutate(d))} className="space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-body">
             Personal Information
           </h3>
 
           {profileSuccess && (
-            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-success-surface border border-success-line text-success-foreground text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-success-foreground shrink-0" />
               <span>Profile details updated successfully!</span>
             </div>
           )}
           {profileError && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-danger-foreground shrink-0" />
               <span>{profileError}</span>
             </div>
           )}
@@ -192,20 +192,20 @@ export const ProfilePage: React.FC = () => {
 
       {/* Change Password Card */}
       <Card variant="elevated" className="p-6 sm:p-8 space-y-6">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-          <KeyRound className="w-4 h-4 text-slate-500" />
+        <h3 className="text-xs font-bold uppercase tracking-wider text-body flex items-center gap-2">
+          <KeyRound className="w-4 h-4 text-secondary" />
           Security & Password
         </h3>
 
         {passwordSuccess && (
-          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="p-3.5 rounded-xl bg-success-surface border border-success-line text-success-foreground text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-success-foreground shrink-0" />
             <span>Password updated successfully!</span>
           </div>
         )}
         {passwordError && (
-          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="p-3.5 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-danger-foreground shrink-0" />
             <span>{passwordError}</span>
           </div>
         )}
@@ -242,11 +242,11 @@ export const ProfilePage: React.FC = () => {
       </Card>
 
       {/* Danger Zone */}
-      <Card variant="bordered" className="p-6 border-rose-200 bg-rose-50/30 space-y-4">
+      <Card variant="bordered" className="p-6 border-danger-line bg-danger-surface/30 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h4 className="text-sm font-bold text-rose-900">Danger Zone</h4>
-            <p className="text-xs text-rose-600 mt-0.5">
+            <h4 className="text-sm font-bold text-danger-foreground">Danger Zone</h4>
+            <p className="text-xs text-danger-foreground mt-0.5">
               Permanently delete your account, rides history, and all stored data.
             </p>
           </div>
@@ -286,7 +286,7 @@ export const ProfilePage: React.FC = () => {
         }
       >
         {deleteError && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+          <div className="p-3 rounded-xl bg-danger-surface border border-danger-line text-danger-foreground text-xs">
             {deleteError}
           </div>
         )}

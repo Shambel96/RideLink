@@ -4,7 +4,7 @@ import { Car, ShieldCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-slate-900">
+    <footer className="theme-dark bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
           {/* Brand info */}
@@ -15,10 +15,10 @@ export const Footer: React.FC = () => {
               </div>
               <span className="text-xl font-extrabold text-white">Ride<span className="text-electric-500">Link</span></span>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Modern urban ride-hailing engineered for speed, transparent fares, and absolute passenger safety.
             </p>
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <ShieldCheck className="w-4 h-4 text-electric-500" />
               <span>100% Verified Drivers & Live GPS</span>
             </div>
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
           {/* Quick links */}
           <div>
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Passengers</h4>
-            <ul className="space-y-2.5 text-xs text-slate-400">
+            <ul className="space-y-2.5 text-xs text-muted-foreground">
               <li><Link to="/book" className="hover:text-electric-500 transition-colors">Book a Ride</Link></li>
               <li><Link to="/passenger" className="hover:text-electric-500 transition-colors">Passenger Dashboard</Link></li>
               <li><Link to="/passenger/history" className="hover:text-electric-500 transition-colors">Ride History</Link></li>
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
 
           <div>
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Drivers</h4>
-            <ul className="space-y-2.5 text-xs text-slate-400">
+            <ul className="space-y-2.5 text-xs text-muted-foreground">
               <li><Link to="/driver/onboarding" className="hover:text-electric-500 transition-colors">Apply to Drive</Link></li>
               <li><Link to="/driver" className="hover:text-electric-500 transition-colors">Driver Portal</Link></li>
               <li><Link to="/driver/vehicles" className="hover:text-electric-500 transition-colors">Vehicle Management</Link></li>
@@ -53,20 +53,20 @@ export const Footer: React.FC = () => {
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="text-xs font-semibold text-white">NestJS REST API Online</span>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-muted-foreground mt-1">
                   Connected to PostgreSQL & Prisma 6.9 database.
                 </p>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-secondary">
                 Swagger Documentation available at <code className="text-electric-400">/api/docs</code>
               </p>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-secondary gap-4">
           <p>© {new Date().getFullYear()} RideLink Inc. All rights reserved.</p>
-          <div className="flex items-center gap-1 text-slate-400">
+          <div className="flex items-center gap-1 text-muted-foreground">
             <span>Crafted by Shambel Dechu</span>
           </div>
         </div>

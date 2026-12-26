@@ -197,7 +197,7 @@ export const RideMap: React.FC<RideMapProps> = ({
             [destination.lat, destination.lng],
           ],
           {
-            color: '#0F172A',
+            color: 'rgb(var(--theme-action))',
             weight: 4,
             opacity: 0.8,
             dashArray: '8, 8',
@@ -224,7 +224,7 @@ export const RideMap: React.FC<RideMapProps> = ({
   }, [pickup, destination, driverLocation]);
 
   return (
-    <div className={`relative w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-subtle ${className}`} style={{ height }}>
+    <div className={`relative w-full rounded-2xl overflow-hidden border border-line/80 shadow-subtle ${className}`} style={{ height }}>
       {selectionMode && (
         <div className="absolute top-3 left-3 right-3 sm:right-auto z-20 bg-slate-950 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-lg flex items-center gap-2 border border-slate-800">
           <span className="w-2 h-2 rounded-full bg-electric-500 animate-pulse" />

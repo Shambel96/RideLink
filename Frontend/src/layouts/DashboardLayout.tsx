@@ -17,21 +17,17 @@ import {
   FileCheck,
   ChevronRight,
   FolderKanban,
-  Moon,
-  Sun,
 } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
+import { ThemeToggle } from '../components/ui/ThemeToggle';
 
 export const DashboardLayout: React.FC = () => {
   const { user, activeRole, setActiveRole, logout } = useAuthStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem('ridelink-theme') === 'dark',
-  );
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -81,7 +77,7 @@ export const DashboardLayout: React.FC = () => {
 
   return (
     <div
-      className={`dashboard-shell min-h-screen flex flex-col lg:flex-row ${darkMode ? 'dashboard-theme-dark' : 'bg-slate-50'}`}
+      className="dashboard-shell min-h-screen flex flex-col lg:flex-row bg-canvas"
     >
       {/* Mobile Drawer Backdrop */}
       {sidebarOpen && (
@@ -93,15 +89,15 @@ export const DashboardLayout: React.FC = () => {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-950 text-slate-300 flex flex-col border-r border-slate-900 transition-transform duration-200 lg:translate-x-0 ${
+        className={`theme-dark fixed inset-y-0 left-0 z-50 w-72 bg-slate-950 text-slate-300 flex flex-col border-r border-slate-900 transition-transform duration-200 lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:static lg:w-72 lg:shrink-0`}
       >
         {/* Brand Header */}
         <div className="h-20 px-6 flex items-center justify-between border-b border-slate-800">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-electric-500 flex items-center justify-center text-slate-950 font-bold shadow-limeGlow">
-              <Car className="w-5 h-5 stroke-[2.2]" />
+            <div className="w-9 h-9 rounded-xl bg-electric-500 flex items-center justify-center text-charcoal-950 font-bold shadow-limeGlow">
+              <Car className="w-5 h-5 text-charcoal-950 stroke-current stroke-[2.2]" />
             </div>
             <div className="flex items-baseline">
               <span className="text-xl font-extrabold text-white">Ride</span>
@@ -112,7 +108,7 @@ export const DashboardLayout: React.FC = () => {
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden text-slate-400 hover:text-white"
+            className="lg:hidden text-muted-foreground hover:text-white"
           >
             <X className="w-5 h-5" />
           </button>
@@ -121,7 +117,7 @@ export const DashboardLayout: React.FC = () => {
         {/* Role Switcher if multi-role */}
         {user?.roles && user.roles.length > 1 && (
           <div className="px-6 py-4 border-b border-slate-800/80 bg-slate-900/60">
-            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
               Active Context
             </p>
             <div className="grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
@@ -135,10 +131,10 @@ export const DashboardLayout: React.FC = () => {
                     else navigate('/passenger');
                     setSidebarOpen(false);
                   }}
-                  className={`text-[11px] font-bold py-1.5 rounded-lg transition-all ${
+                  className={`text-[11px] font-bold py-1.5 rounded-lg transition-shadow ${
                     activeRole === role
-                      ? 'bg-electric-500 text-slate-950 shadow-xs'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-electric-500 text-charcoal-950 shadow-xs'
+                      : 'text-muted-foreground hover:text-white'
                   }`}
                 >
                   {role === 'ADMIN'
@@ -165,7 +161,7 @@ export const DashboardLayout: React.FC = () => {
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   isActive
                     ? 'bg-slate-800 text-white font-semibold shadow-xs'
-                    : 'text-slate-400 hover:bg-slate-900 hover:text-slate-100'
+                    : 'text-muted-foreground hover:bg-slate-900 hover:text-slate-100'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -173,7 +169,7 @@ export const DashboardLayout: React.FC = () => {
                     className={`w-4 h-4 ${
                       isActive
                         ? 'text-electric-500 stroke-[2.2]'
-                        : 'text-slate-400'
+                        : 'text-slate-200'
                     }`}
                   />
                   <span>{item.label}</span>
@@ -197,7 +193,7 @@ export const DashboardLayout: React.FC = () => {
                 <p className="text-xs font-bold text-white truncate">
                   {user?.name}
                 </p>
-                <p className="text-[11px] text-slate-400 truncate">
+                <p className="text-[11px] text-muted-foreground truncate">
                   {user?.email}
                 </p>
               </div>
@@ -234,19 +230,19 @@ export const DashboardLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Navbar */}
-        <header className="dashboard-header h-16 sm:h-20 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+        <header className="dashboard-header h-16 sm:h-20 bg-surface border-b border-line/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100"
+              className="lg:hidden p-2 rounded-xl text-secondary hover:bg-muted"
               aria-label="Open sidebar"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2">
               <Badge status={activeRole || 'PASSENGER'} size="sm" />
-              <span className="hidden sm:inline text-xs text-slate-400">|</span>
-              <span className="hidden sm:inline text-xs font-medium text-slate-600">
+              <span className="hidden sm:inline text-xs text-secondary">|</span>
+              <span className="hidden sm:inline text-xs font-semibold text-heading">
                 {activeRole === 'ADMIN'
                   ? 'Platform Administration & Oversight'
                   : activeRole === 'DRIVER'
@@ -257,28 +253,7 @@ export const DashboardLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                setDarkMode((current) => {
-                  const next = !current;
-                  localStorage.setItem(
-                    'ridelink-theme',
-                    next ? 'dark' : 'light',
-                  );
-                  return next;
-                })
-              }
-              className="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors"
-              aria-label={`Switch to ${darkMode ? 'day' : 'night'} mode`}
-              title={`Switch to ${darkMode ? 'day' : 'night'} mode`}
-            >
-              {darkMode ? (
-                <Sun className="w-4 h-4" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
-            </button>
+            <ThemeToggle />
             <Link to="/book">
               <Button
                 variant="accent"
@@ -290,7 +265,7 @@ export const DashboardLayout: React.FC = () => {
             </Link>
             <button
               onClick={openLogoutModal}
-              className="p-2.5 rounded-xl text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 bg-white transition-colors"
+              className="p-2.5 rounded-xl text-secondary hover:text-danger-foreground hover:bg-danger-surface border border-line bg-surface transition-colors"
               title="Sign out"
               aria-label="Sign out"
             >

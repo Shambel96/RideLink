@@ -94,20 +94,20 @@ export const BookRidePage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
             Book a Ride
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-secondary mt-1">
             Pick your pickup and drop-off points on the map or select from known Addis Ababa hubs
           </p>
         </div>
       </div>
 
       {errorMessage && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-danger-surface border border-danger-line text-danger-foreground text-xs sm:text-sm flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-danger-foreground shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold">Booking Request Blocked</p>
             <p>{errorMessage}</p>
@@ -127,9 +127,9 @@ export const BookRidePage: React.FC = () => {
             height="500px"
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-secondary px-1">
             <div className="flex items-center gap-2">
-              <Info className="w-4 h-4 text-slate-400" />
+              <Info className="w-4 h-4 text-muted-foreground" />
               <span>Click button below to enable map-pinning</span>
             </div>
             <div className="flex items-center gap-2">
@@ -154,23 +154,23 @@ export const BookRidePage: React.FC = () => {
         {/* Booking Control Panel */}
         <div className="lg:col-span-5 space-y-6">
           <Card variant="elevated" className="p-6 space-y-6">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Car className="w-4 h-4 text-electric-600" />
+            <h2 className="text-base font-bold text-heading flex items-center gap-2">
+              <Car className="w-4 h-4 text-brand" />
               Route & Fare Confirmation
             </h2>
 
             {/* Pickup selection */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
+              <label className="text-xs font-bold text-body uppercase tracking-wider flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                   Pickup Point
                 </span>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[10px] text-muted-foreground">
                   {pickup.lat.toFixed(4)}, {pickup.lng.toFixed(4)}
                 </span>
               </label>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900">
+              <div className="p-3 rounded-xl bg-canvas border border-line text-sm font-semibold text-heading">
                 {pickup.name}
               </div>
 
@@ -181,10 +181,10 @@ export const BookRidePage: React.FC = () => {
                     key={key}
                     type="button"
                     onClick={() => handleSelectPreset(key, 'pickup')}
-                    className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all ${
+                    className={`text-[11px] px-2.5 py-1 rounded-lg border transition-shadow ${
                       pickup.name === loc.name
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-action text-action-foreground border-transparent'
+                        : 'bg-surface text-secondary border-line hover:bg-muted'
                     }`}
                   >
                     {loc.name.split(' ')[0]}
@@ -195,16 +195,16 @@ export const BookRidePage: React.FC = () => {
 
             {/* Destination selection */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
+              <label className="text-xs font-bold text-body uppercase tracking-wider flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3 text-electric-600" />
+                  <MapPin className="w-3 h-3 text-brand" />
                   Destination
                 </span>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[10px] text-muted-foreground">
                   {destination.lat.toFixed(4)}, {destination.lng.toFixed(4)}
                 </span>
               </label>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900">
+              <div className="p-3 rounded-xl bg-canvas border border-line text-sm font-semibold text-heading">
                 {destination.name}
               </div>
 
@@ -215,10 +215,10 @@ export const BookRidePage: React.FC = () => {
                     key={key}
                     type="button"
                     onClick={() => handleSelectPreset(key, 'destination')}
-                    className={`text-[11px] px-2.5 py-1 rounded-lg border transition-all ${
+                    className={`text-[11px] px-2.5 py-1 rounded-lg border transition-shadow ${
                       destination.name === loc.name
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-action text-action-foreground border-transparent'
+                        : 'bg-surface text-secondary border-line hover:bg-muted'
                     }`}
                   >
                     {loc.name.split(' ')[0]}
@@ -228,18 +228,18 @@ export const BookRidePage: React.FC = () => {
             </div>
 
             {/* Fare Breakdown Card */}
-            <div className="rounded-2xl bg-slate-950 text-white p-5 space-y-3 shadow-lg border border-slate-800">
+            <div className="theme-dark rounded-2xl bg-slate-950 text-white p-5 space-y-3 shadow-lg border border-slate-800">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div className="text-xs text-slate-400">Estimated Distance</div>
+                <div className="text-xs text-muted-foreground">Estimated Distance</div>
                 <div className="text-sm font-bold text-slate-200">{distanceKm} km</div>
               </div>
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div className="text-xs text-slate-400">Rate Breakdown</div>
+                <div className="text-xs text-muted-foreground">Rate Breakdown</div>
                 <div className="text-xs text-slate-300">15 ETB base + (8 ETB/km)</div>
               </div>
               <div className="flex items-baseline justify-between pt-1">
                 <div>
-                  <div className="text-xs text-slate-400">Total Calculated Fare</div>
+                  <div className="text-xs text-muted-foreground">Total Calculated Fare</div>
                   <div className="text-2xl font-black text-white">
                     {fare.toFixed(2)} <span className="text-sm text-electric-500 font-bold">ETB</span>
                   </div>
@@ -253,7 +253,7 @@ export const BookRidePage: React.FC = () => {
             <Button
               variant="accent"
               size="lg"
-              className="w-full font-bold text-slate-950"
+              className="w-full font-bold text-charcoal-950"
               isLoading={requestRideMutation.isPending}
               onClick={() => requestRideMutation.mutate()}
               rightIcon={<ArrowRight className="w-5 h-5" />}
